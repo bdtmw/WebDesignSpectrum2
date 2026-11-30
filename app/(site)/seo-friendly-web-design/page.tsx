@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
+import { siteNav } from '@/lib/nav';
 import JsonLd from '@/components/JsonLd';
 import { seoPageSchema } from '@/lib/schema';
 import Hero from '@/components/seo/Hero';
@@ -23,14 +24,7 @@ export const metadata: Metadata = {
   openGraph: { url: '/seo-friendly-web-design', title: 'SEO-Friendly Web Design for Small Businesses' },
 };
 
-const nav = [
-  { href: '/#services', label: 'Services', children: [{ href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' }, { href: '/wyoming-web-design', label: 'Web Design in Wyoming' }, { href: '/mvp-development', label: 'MVP Development' }] },
-  { href: '#included', label: "What's included" },
-  { href: '#compare', label: 'Compare' },
-  { href: '#process', label: 'Process' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-];
+const nav = siteNav('/');
 
 export default function SeoFriendlyWebDesignPage() {
   return (

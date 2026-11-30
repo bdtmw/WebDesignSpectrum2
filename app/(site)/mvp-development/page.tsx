@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
+import { siteNav } from '@/lib/nav';
 import JsonLd from '@/components/JsonLd';
 import Reviews from '@/components/shared/Reviews';
 import MetaPixel from '@/components/mvp/MetaPixel';
 import { mvpSchema } from '@/lib/schema';
 import { FAQS } from '@/components/mvp/data';
-import { Hero, Trust, Compare, Included, ExamplesSection, Process, Portfolio, Stack, Pricing, Why, Faq, FinalCta } from '@/components/mvp/Sections';
+import { Hero, Trust, Compare, Included, ExamplesSection, Process, Portfolio, Pricing, Why, Faq, FinalCta } from '@/components/mvp/Sections';
 
 export const metadata: Metadata = {
   title: 'MVP Development Starting at $999 | Web Design Spectrum',
@@ -15,18 +16,13 @@ export const metadata: Metadata = {
   openGraph: { url: '/mvp-development', title: 'Build Your Startup MVP Starting at $999' },
 };
 
-const nav = [
-  { href: '#included', label: "What's Included" },
-  { href: '#examples', label: 'MVP Examples' },
-  { href: '#process', label: 'Our Process' },
-  { href: '#portfolio', label: 'Portfolio' },
-  { href: '#pricing', label: 'Pricing' },
-];
+const nav = siteNav('/', { services: '/#services', work: '#portfolio', process: '#process', pricing: '#pricing', faq: '#faq' });
 
 export default function MvpDevelopmentPage() {
   return (
-    <PageShell nav={nav} cta={{ label: 'Book a Free Consultation', href: '#quote' }} hideContact>
+    <PageShell nav={nav}>
       <JsonLd data={mvpSchema} />
+      <div className="mvp-page">
       <Hero />
       <Trust />
       <Compare />
@@ -34,12 +30,12 @@ export default function MvpDevelopmentPage() {
       <ExamplesSection />
       <Process />
       <Portfolio />
-      <Stack />
       <Pricing />
       <Why />
       <Reviews label="Client testimonials" title="Trusted by Businesses and Entrepreneurs" />
       <Faq faqs={FAQS} />
       <FinalCta />
+      </div>
       <MetaPixel />
     </PageShell>
   );

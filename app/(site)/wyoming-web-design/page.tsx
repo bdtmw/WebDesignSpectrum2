@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
+import { siteNav } from '@/lib/nav';
 import JsonLd from '@/components/JsonLd';
 import { wyomingSchema } from '@/lib/schema';
 import Hero from '@/components/wyoming/Hero';
@@ -21,14 +22,7 @@ export const metadata: Metadata = {
   openGraph: { url: '/wyoming-web-design', title: 'Web Design in Wyoming' },
 };
 
-const nav = [
-  { href: '/#services', label: 'Services', children: [{ href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' }, { href: '/wyoming-web-design', label: 'Web Design in Wyoming' }, { href: '/mvp-development', label: 'MVP Development' }] },
-  { href: '#why', label: 'Why local' },
-  { href: '#cities', label: 'Where we work' },
-  { href: '#process', label: 'Process' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-];
+const nav = siteNav('/');
 
 export default function WyomingWebDesignPage() {
   return (

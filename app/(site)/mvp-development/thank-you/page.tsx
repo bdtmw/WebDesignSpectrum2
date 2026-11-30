@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
+import { siteNav } from '@/lib/nav';
 import ThankYouTracker from '@/components/mvp/ThankYouTracker';
 import MetaPixel from '@/components/mvp/MetaPixel';
 
@@ -10,11 +11,11 @@ export const metadata: Metadata = {
 };
 
 const CALENDLY = process.env.NEXT_PUBLIC_CALENDLY_URL;
-const nav = [{ href: '/mvp-development', label: 'MVP Development' }];
+const nav = siteNav('/');
 
 export default function ThankYouPage() {
   return (
-    <PageShell nav={nav} cta={{ label: 'Call (307) 218-3240', href: 'tel:+13072183240' }} hideContact>
+    <PageShell nav={nav} cta={{ label: 'Free Quote', href: '/#quote' }}>
       <section className="section thanks" id="thanks">
         <div className="container">
           <div className="head-center">

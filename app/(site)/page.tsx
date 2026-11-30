@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import PageShell from '@/components/PageShell';
+import { siteNav } from '@/lib/nav';
 import JsonLd from '@/components/JsonLd';
 import { homeSchema } from '@/lib/schema';
 import Hero from '@/components/home/Hero';
@@ -22,13 +23,7 @@ export const metadata: Metadata = {
   openGraph: { url: '/', title: 'Web Design Spectrum | SEO-Friendly Small Business Web Design' },
 };
 
-const nav = [
-  { href: '#services', label: 'Services', children: [{ href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' }, { href: '/wyoming-web-design', label: 'Web Design in Wyoming' }, { href: '/mvp-development', label: 'MVP Development' }] },
-  { href: '#work', label: 'Portfolio' },
-  { href: '#process', label: 'Process' },
-  { href: '#pricing', label: 'Pricing' },
-  { href: '#faq', label: 'FAQ' },
-];
+const nav = siteNav('');
 
 export default function HomePage() {
   return (

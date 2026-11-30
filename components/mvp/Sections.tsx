@@ -63,7 +63,7 @@ export function Compare() {
     ['Feedback', 'Delayed market validation', 'Earlier user feedback'],
   ];
   return (
-<section className="section" id="compare">
+<section className="section bg-soft" id="compare">
   <div className="container">
     <div className="head-center">
       <span className="label">Why an MVP</span>
@@ -82,7 +82,7 @@ export function Compare() {
 
 export function Included() {
   return (
-<section className="section bg-soft" id="included">
+<section className="section" id="included">
   <div className="container">
     <div className="head-center">
       <span className="label">What you get for $999</span>
@@ -105,7 +105,11 @@ export function Included() {
 
 export function ExamplesSection() {
   return (
-<section className="section" id="examples">
+<section className="section red-section" id="examples">
+<div className="wave top" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
+<svg className="deco deco-rings" style={{right:"-120px",bottom:"40px",width:"420px"}} viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5"><circle cx="200" cy="200" r="70" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" /><circle cx="200" cy="200" r="198" strokeDasharray="4 10" /></g></svg>
+<svg className="deco deco-dots" style={{left:"6%",top:"150px",width:"130px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-ex" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-ex)" /></svg>
+<div className="deco deco-blob" aria-hidden="true"></div>
   <div className="container">
     <div className="head-center">
       <span className="label">Types of MVPs we can build</span>
@@ -114,6 +118,7 @@ export function ExamplesSection() {
     </div>
     <Examples />
   </div>
+<div className="wave" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
 </section>
   );
 }
@@ -156,27 +161,12 @@ export function Portfolio() {
         </a>
       ))}
     </div>
+    <div className="stack-row">
+      <span className="label">Built with modern, reliable technologies</span>
+      <div className="chips">{STACK.map(t => <span className="chip" key={t}>{t}</span>)}</div>
+    </div>
     <div className="center"><a href="#quote" className="btn btn-dark">Start Your Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
   </div>
-</section>
-  );
-}
-
-export function Stack() {
-  return (
-<section className="section red-section" id="stack">
-<svg className="deco deco-rings" style={{right:"-120px",bottom:"40px",width:"420px"}} viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5"><circle cx="200" cy="200" r="70" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" /><circle cx="200" cy="200" r="198" strokeDasharray="4 10" /></g></svg>
-<svg className="deco deco-dots" style={{left:"6%",top:"150px",width:"150px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-stk" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-stk)" /></svg>
-<div className="deco deco-blob" aria-hidden="true"></div>
-<div className="wave top" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
-  <div className="container">
-    <div className="head-center">
-      <span className="label">Technology stack</span>
-      <h2 className="section-title">Built With Modern, Reliable Technologies</h2>
-    </div>
-    <div className="chips">{STACK.map(s => <span className="chip" key={s}>{s}</span>)}</div>
-  </div>
-<div className="wave" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
 </section>
   );
 }
@@ -210,13 +200,19 @@ export function Pricing() {
 
 export function Why() {
   return (
-<section className="section bg-soft" id="why">
+<section className="section" id="why">
   <div className="container">
-    <div className="about-grid">
-      <div><span className="label">Why choose Web Design Spectrum?</span><h2 className="section-title">Your Development Partner, Not Just a Development Agency.</h2></div>
-      <ul className="promise reveal" style={{marginTop:"28px",gap:"18px"}}>
-        {WHY.map(w => <li key={w} style={{fontSize:"19px"}}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg></span>{w}</li>)}
-      </ul>
+    <div className="head-center">
+      <span className="label">Why choose Web Design Spectrum?</span>
+      <h2 className="section-title">Your Development Partner, Not Just a Development Agency.</h2>
+    </div>
+    <div className="info-cards cols3">
+      {WHY.map(w => (
+        <div className="info-card reveal why-card" key={w}>
+          <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg></span>
+          <h3>{w}</h3>
+        </div>
+      ))}
     </div>
   </div>
 </section>
@@ -225,7 +221,7 @@ export function Why() {
 
 export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-<section className="section" id="faq">
+<section className="section bg-soft" id="faq">
   <div className="container">
     <div className="head-center">
       <span className="label">Frequently asked questions</span>
