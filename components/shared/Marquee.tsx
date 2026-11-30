@@ -14,9 +14,9 @@ const LOGOS: Record<string, React.ReactNode> = {
 };
 
 const SITES = [
-  { name: 'Clutch', href: '#' }, // TODO: replace # with your Clutch profile URL
-  { name: 'G2', href: '#' }, // TODO: replace # with your G2 profile URL
-  { name: 'GoodFirms', href: '#' }, // TODO: replace # with your GoodFirms profile URL
+  { name: 'Clutch', href: 'https://clutch.co/profile/web-design-spectrum-0' },
+  { name: 'G2', href: 'https://www.g2.com/products/web-design-spectrum/reviews' },
+  { name: 'GoodFirms', href: 'https://www.goodfirms.co/company/web-design-spectrum' },
   { name: 'Trustpilot', href: 'https://www.trustpilot.com/review/webdesignspectrum.com' },
 ];
 
