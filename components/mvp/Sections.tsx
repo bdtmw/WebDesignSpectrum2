@@ -209,16 +209,19 @@ export function Pricing() {
 export function Why() {
   return (
 <section className="section" id="why">
-  <div className="container">
-    <div className="head-center">
+  <div className="container why-grid">
+    <div className="why-left reveal">
       <span className="label">Why choose Web Design Spectrum?</span>
       <h2 className="section-title">Your Development Partner, Not Just a Development Agency.</h2>
+      <p>Whether you are validating a first idea or planning the next release, you work with a team that stays with you from scope to source code.</p>
+      <a href="#quote" className="btn btn-pink" data-cta="why">Discuss Your Idea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
     </div>
-    <div className="info-cards cols3">
-      {WHY.map(w => (
-        <div className="info-card reveal why-card" key={w}>
-          <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg></span>
-          <h3>{w}</h3>
+    <div className="why-cards">
+      {WHY.map(([t, d], i) => (
+        <div className="why-item reveal" key={t}>
+          <div className="why-top"><span className="why-n">{String(i + 1).padStart(2, '0')}</span><span className="why-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg></span></div>
+          <h3>{t}</h3>
+          <p>{d}</p>
         </div>
       ))}
     </div>

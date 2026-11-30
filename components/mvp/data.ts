@@ -66,13 +66,13 @@ export const PORTFOLIO = [
 export const STACK = ['React', 'Next.js', 'Node.js', 'Laravel', 'MySQL', 'Firebase', 'Supabase', 'Figma'];
 
 export const WHY = [
-  'Startup-focused development approach',
-  'Affordable and transparent pricing',
-  'Direct communication with the team',
-  'Custom design and development',
-  'Complete source code handover',
-  'Flexible future development',
-];
+  ['Startup-focused development approach', 'We scope around what you need to validate first.'],
+  ['Affordable and transparent pricing', 'Fixed starting prices, with extras quoted clearly.'],
+  ['Direct communication with the team', 'Talk directly to the people building your product.'],
+  ['Custom design and development', 'Built around your idea, not a template.'],
+  ['Complete source code handover', 'The code is yours after completion and payment.'],
+  ['Flexible future development', 'Add features in later phases as you grow.'],
+] as const;
 
 export const FAQS = [
   { q: 'What is an MVP?', a: 'A Minimum Viable Product is a functional first version of your application containing the essential features needed to test your idea with real users.' },
