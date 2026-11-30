@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { EXAMPLES, type Example } from './data';
-import { MockScreen } from './MockUI';
 
 export default function Examples() {
   const [all, setAll] = useState(false);
@@ -27,7 +26,7 @@ export default function Examples() {
       <div className="ex-grid">
         {list.map(ex => (
           <button type="button" className="ex reveal" key={ex.title} onClick={() => setOpen(ex)} aria-haspopup="dialog">
-            <div className="ex-img"><MockScreen variant={ex.variant} title={ex.title} /></div>
+            <div className="ex-img"><img src={ex.img} alt={`${ex.title} application preview`} width="1100" height="733" loading="lazy" /></div>
             <h3>{ex.title}</h3>
             <p>{ex.desc}</p>
             <span className="ex-link">View details →</span>
@@ -44,7 +43,7 @@ export default function Examples() {
         {open && (
           <div className="mvp-dialog-body">
             <button type="button" className="mvp-dialog-x" onClick={() => setOpen(null)} aria-label="Close">×</button>
-            <div className="mvp-dialog-img"><MockScreen variant={open.variant} title={open.title} /></div>
+            <div className="mvp-dialog-img"><img src={open.img} alt={`${open.title} application preview`} width="1100" height="733" /></div>
             <div>
               <h3 id="mvp-dlg-title">{open.title}</h3>
               <p className="dlg-sub">{open.desc}</p>

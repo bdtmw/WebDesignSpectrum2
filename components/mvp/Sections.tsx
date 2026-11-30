@@ -1,5 +1,4 @@
 import { INCLUDED, PACKAGES, STACK, STEPS, WHY } from './data';
-import { Laptop, Phone } from './MockUI';
 import Examples from './Examples';
 import LeadForm from './LeadForm';
 import StepsScroll from '@/components/shared/StepsScroll';
@@ -19,8 +18,7 @@ export function Hero() {
     <h1><span>Build Your Startup MVP</span><span className="indent">Starting at <span className="accent">$999</span></span></h1>
     <div className="hero-row">
       <div className="media big mvp-hero-mock">
-        <Laptop variant="dashboard" title="Startup Dashboard" />
-        <div className="mvp-hero-phone"><Phone variant="cards" title="Your App" /></div>
+        <img src="/images/mvp/hero.webp" alt="Startup web application dashboard shown on a laptop and phone" width="1000" height="800" />
       </div>
       <div className="hero-side">
         <p>Turn your idea into a functional digital product. Build, launch and validate your startup without unnecessary development costs.</p>
