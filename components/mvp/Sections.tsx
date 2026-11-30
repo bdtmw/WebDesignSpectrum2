@@ -63,7 +63,7 @@ export function Compare() {
     ['Feedback', 'Delayed market validation', 'Earlier user feedback'],
   ];
   return (
-<section className="section tint-pink" id="compare">
+<section className="section bg-soft" id="compare">
   <div className="container">
     <div className="head-center">
       <span className="label">Why an MVP</span>
@@ -82,7 +82,7 @@ export function Compare() {
 
 export function Included() {
   return (
-<section className="section tint-lilac" id="included">
+<section className="section navy-band" id="included">
   <div className="container">
     <div className="head-center">
       <span className="label">What you get for $999</span>
@@ -126,7 +126,6 @@ export function ExamplesSection() {
 export function Process() {
   return (
     <StepsScroll
-      tint="tint-warm"
       label="Our development process"
       title="From Idea to MVP in 5 Simple Steps"
       intro="A clear path from first conversation to a launched product."
@@ -144,7 +143,7 @@ const MVP_PROJECTS = [
 
 export function Portfolio() {
   return (
-<section className="section tint-lilac" id="portfolio">
+<section className="section bg-soft" id="portfolio">
   <div className="container">
     <div className="head-center">
       <span className="label">Portfolio showcase</span>
@@ -201,7 +200,7 @@ export function Pricing() {
 
 export function Why() {
   return (
-<section className="section tint-pink" id="why">
+<section className="section" id="why">
   <div className="container">
     <div className="head-center">
       <span className="label">Why choose Web Design Spectrum?</span>
@@ -222,7 +221,7 @@ export function Why() {
 
 export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-<section className="section tint-lilac" id="faq">
+<section className="section bg-soft" id="faq">
   <div className="container">
     <div className="head-center">
       <span className="label">Frequently asked questions</span>
