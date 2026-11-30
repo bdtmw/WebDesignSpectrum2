@@ -14,7 +14,7 @@ export function Hero() {
 <div className="deco deco-blob" aria-hidden="true"></div>
   <div className="container">
     <span className="pill">Affordable MVP Development for Startups</span>
-    <h1><span>Build Your Startup MVP</span><span className="indent">Starting at <span className="accent">$999</span></span></h1>
+    <h1><span>Build Your Startup MVP</span><span className="indent">Starting at <span className="price-pop">$999</span></span></h1>
     <div className="hero-row">
       <div className="media big mvp-hero-mock">
         <img src="/images/mvp/hero.webp" alt="Startup web application dashboard shown on a laptop and phone" width="1000" height="800" />
