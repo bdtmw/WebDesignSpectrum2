@@ -7,7 +7,7 @@ export default function About() {
   <div className="container">
     <span className="label">About us</span>
     <div className="about-grid" style={{marginTop:"28px"}}>
-      <div className="media about reveal shot ai"><Image src="https://d8j0ntlcm91z4.cloudfront.net/user_3MM3efaG8zNIsb72HxEL8XBqw9E/hf_20261129_225204_c89a2794-ada5-431c-81ba-57bef557c0b8.png" alt="Web designer's desk with a laptop showing a website wireframe, sketches and colour swatches" width={2752} height={1536} sizes="(max-width: 1100px) 100vw, 40vw" /></div>
+      <div className="media about reveal shot ai"><Image src="/images/about/office.webp" alt="Web Design Spectrum team of developers and designers working in the office under the company logo" width={1536} height={864} sizes="(max-width: 1100px) 100vw, 40vw" /></div>
       <div className="reveal">
         <p className="statement" id="statement">We build affordable, AI-ready websites that help small businesses get found, look established and win more customers. <span className="fade">No templates, no jargon, no hidden fees, just a site that works as hard as you do.</span></p>
         <a href="#quote" className="btn btn-pink">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
