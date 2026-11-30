@@ -2,7 +2,6 @@ import { INCLUDED, PACKAGES, STACK, STEPS, WHY } from './data';
 import Examples from './Examples';
 import LeadForm from './LeadForm';
 import StepsScroll from '@/components/shared/StepsScroll';
-import PortfolioGrid from '@/components/shared/PortfolioGrid';
 
 const IMGS = ['01-discovery', '02-planning', '03-design', '04-development', '05-launch'];
 const ALTS = ['Founder and consultant discussing a new app idea', 'Team planning product features on a whiteboard', 'Designer creating app screens and wireframes', 'Developer building the application', 'Team celebrating the launch of their new app'];
@@ -130,6 +129,13 @@ export function Process() {
   );
 }
 
+const MVP_PROJECTS = [
+  { title: 'No Code Tool', tag: 'AI SaaS', note: 'AI website builder: describe a site in plain English and watch it get built, then edit visually and publish.', img: 'no-code-tool', c1: '#12081F', c2: '#7C3AED', alt: 'No Code Tool AI website builder home screen with prompt box and templates' },
+  { title: 'divieight', tag: 'Real Estate Platform', note: 'Fractional home co-ownership marketplace with vetted co-owners, property listings and automated legal documents.', img: 'divieight', c1: '#0F4C5C', c2: '#5FB3B3', alt: 'divieight fractional real estate co-ownership platform homepage' },
+  { title: 'EcomineX', tag: 'Crypto Platform', note: 'Crypto mining hosting platform: machine purchase, hosting services, profit calculator and appointment booking.', img: 'ecominex', c1: '#06150C', c2: '#10B981', alt: 'EcomineX crypto mining hosting platform website' },
+  { title: 'TAPro', tag: 'SaaS Dashboard', note: 'NFC and QR product activation platform where business owners manage review links, with an admin panel for codes, batches and scans.', img: 'tapro', c1: '#1A1A1A', c2: '#C6E63A', alt: 'TAPro NFC and QR review activation platform with admin dashboard' },
+];
+
 export function Portfolio() {
   return (
 <section className="section bg-soft" id="portfolio">
@@ -137,10 +143,20 @@ export function Portfolio() {
     <div className="head-center">
       <span className="label">Portfolio showcase</span>
       <h2 className="section-title">Real Projects. Real Development.</h2>
-      <p>A selection of projects we have designed and built for clients.</p>
+      <p>Products we have designed and built, from AI tools to marketplaces and dashboards.</p>
     </div>
-    <PortfolioGrid />
-    <div className="center"><a href="/portfolio" className="btn btn-dark">View Full Portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
+    <div className="projects">
+      {MVP_PROJECTS.map(p => (
+        <a href="#quote" className="project pf" key={p.title} style={{"--c1":p.c1,"--c2":p.c2} as React.CSSProperties}>
+          <div className="cover">
+            <span className="cover-tag">{p.tag}</span>
+            <div className="frame"><div className="fbar"><i></i><i></i><i></i></div><div className="scr"><img src={`/images/mvp/portfolio/${p.img}.webp`} alt={p.alt} loading="lazy" /></div></div>
+          </div>
+          <div className="ptop"><div><h3>{p.title}</h3><span className="shot-note">{p.note}</span></div><span className="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17L17 7M8 7h9v9" /></svg></span></div>
+        </a>
+      ))}
+    </div>
+    <div className="center"><a href="#quote" className="btn btn-dark">Start Your Project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
   </div>
 </section>
   );
