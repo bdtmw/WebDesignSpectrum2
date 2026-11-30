@@ -134,6 +134,7 @@ export function ExamplesSection() {
 export function Process() {
   return (
     <StepsScroll
+      dark
       label="Our development process"
       title="From Idea to MVP in 5 Simple Steps"
       intro="A clear path from first conversation to a launched product."

@@ -826,3 +826,22 @@ a.info-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,18,5
 .why-item:nth-child(1) .why-n{-webkit-text-stroke-color:rgba(255,255,255,.7)}
 @media (max-width:1000px){.why-grid{grid-template-columns:1fr;gap:40px}.why-left p{max-width:none}}
 @media (max-width:600px){.why-cards{grid-template-columns:1fr}}
+
+/* Process (pinned steps): step markers, larger text/image, dark variant */
+.gsap-on .pprogress{margin-bottom:14px!important}
+.pdots{display:none}
+@media (min-width:901px){
+  .gsap-on .pdots{display:flex;justify-content:space-between;margin-bottom:38px;font:600 14px var(--font-syne),sans-serif;color:var(--ink)}
+  .gsap-on .pdot{letter-spacing:.06em}
+  .gsap-on .pscroll{grid-template-columns:1.1fr .9fr}
+  .gsap-on .pstep h3{font-size:clamp(36px,3.8vw,54px)}
+  .gsap-on .pstep p{font-size:21px;max-width:540px}
+  .gsap-on .pscroll-media{max-width:500px;box-shadow:0 30px 60px rgba(20,18,50,.22);border:1px solid rgba(255,255,255,.14)}
+}
+.navy-band .pprogress{background:rgba(255,255,255,.2)!important}
+.navy-band .pbar{background:#fff!important}
+.navy-band .pdots{color:#fff}
+.navy-band .pstep .n{color:#fff!important}
+.navy-band .pstep h3{color:#fff}
+.navy-band .pstep p{color:rgba(255,255,255,.78)}
+.navy-band .pscroll-media{background:#0d0b24}
