@@ -1,6 +1,6 @@
 export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 
-export default function Header({ nav }: { nav: NavItem[] }) {
+export default function Header({ nav, cta, hideContact }: { nav: NavItem[]; cta?: { label: string; href: string }; hideContact?: boolean }) {
   return (
     <header className="header" id="header">
       <div className="container nav">
@@ -20,12 +20,12 @@ export default function Header({ nav }: { nav: NavItem[] }) {
               )}
             </li>
           ))}
-          <li><a href="/contact">Contact</a></li>
+          {!hideContact && <li><a href="/contact">Contact</a></li>}
         </ul>
         <div className="nav-right">
           <a className="nav-phone" href="tel:+13072183240">(307) 218-3240</a>
-          <a href="#quote" className="btn btn-pink btn-sm" data-cta="header">
-            Free Quote{' '}
+          <a href={cta?.href ?? '#quote'} className="btn btn-pink btn-sm" data-cta="header">
+            {cta?.label ?? 'Free Quote'}{' '}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
           </a>
           <button className="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">

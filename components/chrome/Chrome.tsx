@@ -1,3 +1,7 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+
 export function PlaceholderBanner() {
   return (
     <>
@@ -19,12 +23,11 @@ export function Curtain() {
 }
 
 export function MobileBar() {
+  const mvp = usePathname()?.startsWith('/mvp-development');
   return (
-    <>
 <div className="mobile-bar">
   <a href="tel:+13072183240" className="btn btn-line" data-cta="mobile-call">Call</a>
-  <a href="#quote" className="btn btn-pink" data-cta="mobile-quote">Free Quote</a>
+  <a href="#quote" className="btn btn-pink" data-cta="mobile-quote">{mvp ? 'Discuss Your Idea' : 'Free Quote'}</a>
 </div>
-    </>
   );
 }

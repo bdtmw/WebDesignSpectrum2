@@ -69,24 +69,24 @@ export default function LeadForm() {
 
   return (
     <form ref={form} className="mvp-form" onSubmit={submit} noValidate>
-      <h3>Let&apos;s Discuss Your Idea</h3>
-      <p className="mvp-muted">Free project consultation</p>
-      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="mvp-hp" aria-hidden="true" />
-      <div className={`mvp-field${errs.name ? ' bad' : ''}`}><label htmlFor="mf-name">Full Name</label><input id="mf-name" name="name" type="text" autoComplete="name" required /><span>Please enter your name.</span></div>
-      <div className="mvp-row">
-        <div className={`mvp-field${errs.email ? ' bad' : ''}`}><label htmlFor="mf-email">Email Address</label><input id="mf-email" name="email" type="email" autoComplete="email" inputMode="email" required /><span>Please enter a valid email.</span></div>
-        <div className="mvp-field"><label htmlFor="mf-phone">Phone / WhatsApp</label><input id="mf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" /></div>
+      <h3 className="form-title">Let&apos;s Discuss Your Idea</h3>
+      <p className="hint">Free project consultation. We reply within 12 hours.</p>
+      <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hp" aria-hidden="true" />
+      <div className={`field${errs.name ? ' error' : ''}`}><label htmlFor="mf-name">Full Name</label><input id="mf-name" name="name" type="text" autoComplete="name" required /><div className="err">Please enter your name.</div></div>
+      <div className="row2">
+        <div className={`field${errs.email ? ' error' : ''}`}><label htmlFor="mf-email">Email Address</label><input id="mf-email" name="email" type="email" autoComplete="email" inputMode="email" required /><div className="err">Please enter a valid email.</div></div>
+        <div className="field"><label htmlFor="mf-phone">Phone / WhatsApp</label><input id="mf-phone" name="phone" type="tel" autoComplete="tel" inputMode="tel" /></div>
       </div>
-      <div className="mvp-field"><label htmlFor="mf-build">What do you want to build?</label><select id="mf-build" name="build" defaultValue={BUILD_OPTIONS[0]}>{BUILD_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
-      <div className="mvp-row">
-        <div className="mvp-field"><label htmlFor="mf-budget">Estimated Budget</label><select id="mf-budget" name="budget" defaultValue={BUDGET_OPTIONS[0]}>{BUDGET_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
-        <div className="mvp-field"><label htmlFor="mf-start">Expected Start Date</label><select id="mf-start" name="start" defaultValue={START_OPTIONS[1]}>{START_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
+      <div className="field"><label htmlFor="mf-build">What do you want to build?</label><select id="mf-build" name="build" defaultValue={BUILD_OPTIONS[0]}>{BUILD_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
+      <div className="row2">
+        <div className="field"><label htmlFor="mf-budget">Estimated Budget</label><select id="mf-budget" name="budget" defaultValue={BUDGET_OPTIONS[0]}>{BUDGET_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
+        <div className="field"><label htmlFor="mf-start">Expected Start Date</label><select id="mf-start" name="start" defaultValue={START_OPTIONS[1]}>{START_OPTIONS.map(o => <option key={o}>{o}</option>)}</select></div>
       </div>
-      <div className="mvp-field"><label htmlFor="mf-msg">Tell Us About Your Idea</label><textarea id="mf-msg" name="message" rows={4} placeholder="What problem does it solve and who is it for?" /></div>
-      {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-callback="__mvpTs" />}
-      <button type="submit" className="mvp-btn mvp-btn-red mvp-block" disabled={busy}>{busy ? 'Sending…' : 'Get My Free Consultation →'}</button>
-      {err && <p className="mvp-err" role="alert">{err}</p>}
-      <p className="mvp-fine">Reply within 12 hours · No obligation · Your details stay private.</p>
+      <div className="field"><label htmlFor="mf-msg">Tell Us About Your Idea</label><textarea id="mf-msg" name="message" placeholder="What problem does it solve and who is it for?" /></div>
+      {TURNSTILE_KEY && <div className="cf-turnstile" data-sitekey={TURNSTILE_KEY} data-callback="__mvpTs" style={{marginBottom:"16px"}} />}
+      <div className="actions"><button type="submit" className="btn btn-pink grow" disabled={busy}>{busy ? 'Sending…' : 'Get My Free Consultation'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></button></div>
+      {err && <p className="form-error" role="alert" style={{display:"block"}}>{err}</p>}
+      <div className="reassure"><span>✓ Reply within 12 hours</span><span>✓ No obligation</span><span>✓ Clear scope &amp; cost</span></div>
     </form>
   );
 }

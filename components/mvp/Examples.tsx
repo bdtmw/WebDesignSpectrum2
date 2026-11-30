@@ -24,18 +24,18 @@ export default function Examples() {
   const list = all ? EXAMPLES : EXAMPLES.slice(0, 6);
   return (
     <>
-      <div className="mvp-ex-grid">
+      <div className="ex-grid">
         {list.map(ex => (
-          <button type="button" className="mvp-ex" key={ex.title} onClick={() => setOpen(ex)} aria-haspopup="dialog">
-            <div className="mvp-ex-img"><MockScreen variant={ex.variant} title={ex.title} /></div>
+          <button type="button" className="ex reveal" key={ex.title} onClick={() => setOpen(ex)} aria-haspopup="dialog">
+            <div className="ex-img"><MockScreen variant={ex.variant} title={ex.title} /></div>
             <h3>{ex.title}</h3>
             <p>{ex.desc}</p>
-            <span className="mvp-link">View details →</span>
+            <span className="ex-link">View details →</span>
           </button>
         ))}
       </div>
-      <div className="mvp-center">
-        <button type="button" className="mvp-btn mvp-btn-line" onClick={() => setAll(a => !a)} aria-expanded={all}>
+      <div className="center" style={{marginTop:"48px"}}>
+        <button type="button" className="btn btn-line" onClick={() => setAll(a => !a)} aria-expanded={all}>
           {all ? 'Show fewer examples' : `Explore All ${EXAMPLES.length} MVP Examples`}
         </button>
       </div>
@@ -47,11 +47,11 @@ export default function Examples() {
             <div className="mvp-dialog-img"><MockScreen variant={open.variant} title={open.title} /></div>
             <div>
               <h3 id="mvp-dlg-title">{open.title}</h3>
-              <p className="mvp-muted">{open.desc}</p>
+              <p className="dlg-sub">{open.desc}</p>
               <h4>Included features</h4>
-              <ul className="mvp-ticks">{open.features.map(f => <li key={f}>{f}</li>)}</ul>
-              <p className="mvp-timeline"><strong>Estimated timeline:</strong> {open.timeline}</p>
-              <button type="button" className="mvp-btn mvp-btn-red" onClick={() => choose(open)}>Discuss this MVP →</button>
+              <ul className="dlg-ticks">{open.features.map(f => <li key={f}>{f}</li>)}</ul>
+              <p className="dlg-time"><strong>Estimated timeline:</strong> {open.timeline}</p>
+              <button type="button" className="btn btn-pink" onClick={() => choose(open)}>Discuss this MVP <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></button>
             </div>
           </div>
         )}

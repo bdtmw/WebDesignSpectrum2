@@ -1,227 +1,251 @@
-import { FAQS, INCLUDED, PACKAGES, PORTFOLIO, STACK, STEPS, WHY } from './data';
+import { INCLUDED, PACKAGES, STACK, STEPS, WHY } from './data';
 import { Laptop, Phone } from './MockUI';
 import Examples from './Examples';
 import LeadForm from './LeadForm';
+import StepsScroll from '@/components/shared/StepsScroll';
+import PortfolioGrid from '@/components/shared/PortfolioGrid';
 
-const Check = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>;
-const Cross = () => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>;
-const Arrow = () => <span aria-hidden="true"> →</span>;
-
-export function Header() {
-  return (
-    <header className="mvp-header">
-      <div className="mvp-wrap mvp-nav">
-        <a href="/mvp-development" aria-label="Web Design Spectrum"><img src="/brand/logo.png" alt="Web Design Spectrum" width="800" height="103" className="mvp-logo" /></a>
-        <nav aria-label="Main"><a href="#included">What&apos;s Included</a><a href="#examples">MVP Examples</a><a href="#process">Our Process</a><a href="#portfolio">Portfolio</a><a href="#plans">Pricing</a></nav>
-        <a href="#start" className="mvp-btn mvp-btn-red mvp-btn-sm" data-cta="header">Book a Free Consultation</a>
-      </div>
-    </header>
-  );
-}
+const IMGS = ['01-discovery', '02-planning', '03-design', '04-development', '05-launch'];
+const ALTS = ['Founder and consultant discussing a new app idea', 'Team planning product features on a whiteboard', 'Designer creating app screens and wireframes', 'Developer building the application', 'Team celebrating the launch of their new app'];
 
 export function Hero() {
   return (
-    <section className="mvp-hero">
-      <div className="mvp-wrap mvp-hero-grid">
-        <div>
-          <span className="mvp-eyebrow">Affordable MVP Development for Startups</span>
-          <h1>Build Your Startup MVP Starting at <em>$999</em></h1>
-          <p className="mvp-lead">Turn your idea into a functional digital product. Build, launch and validate your startup without unnecessary development costs.</p>
-          <div className="mvp-cta-row">
-            <a href="#start" className="mvp-btn mvp-btn-red" data-cta="hero">Discuss Your Idea<Arrow /></a>
-            <a href="#examples" className="mvp-btn mvp-btn-line">Explore MVP Examples</a>
-          </div>
-          <p className="mvp-hero-meta">Custom Development <i>•</i> Source Code Ownership <i>•</i> Estimated 2–3 Week Delivery</p>
-        </div>
-        <div className="mvp-hero-visual" aria-hidden="false">
-          <div className="mvp-blob" aria-hidden="true" />
-          <Laptop variant="dashboard" title="Startup Dashboard" />
-          <div className="mvp-hero-phone"><Phone variant="cards" title="Your App" /></div>
+<section className="hero gridlines red-section">
+<svg className="deco deco-rings" style={{right:"-140px",top:"-60px",width:"560px"}} viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5"><circle cx="200" cy="200" r="70" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" /><circle cx="200" cy="200" r="198" strokeDasharray="4 10" /></g></svg>
+<svg className="deco deco-dots" style={{left:"3%",bottom:"120px",width:"150px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-mvp" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-mvp)" /></svg>
+<div className="deco deco-blob" aria-hidden="true"></div>
+  <div className="container">
+    <span className="pill">Affordable MVP Development for Startups</span>
+    <h1><span>Build Your Startup MVP</span><span className="indent">Starting at <span className="accent">$999</span></span></h1>
+    <div className="hero-row">
+      <div className="media big mvp-hero-mock">
+        <Laptop variant="dashboard" title="Startup Dashboard" />
+        <div className="mvp-hero-phone"><Phone variant="cards" title="Your App" /></div>
+      </div>
+      <div className="hero-side">
+        <p>Turn your idea into a functional digital product. Build, launch and validate your startup without unnecessary development costs.</p>
+        <p className="sub">Custom Development &bull; Source Code Ownership &bull; Estimated 2&ndash;3 Week Delivery</p>
+        <div className="hero-ctas">
+          <a href="#quote" className="btn btn-pink" data-cta="hero">Discuss Your Idea <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
+          <a href="#examples" className="btn btn-line">Explore MVP Examples</a>
         </div>
       </div>
-    </section>
+    </div>
+  </div>
+<div className="wave" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
+</section>
   );
 }
 
 export function Trust() {
-  const items = [['Custom Development', 'Built for your idea'], ['Source Code Ownership', 'Handed over to you'], ['Transparent Pricing', 'No hidden surprises'], ['Post-Launch Bug Support', 'Fixes after launch']];
+  const items = [
+    ['Custom', 'Custom Development', 'Built around your idea', 'Not a template: your workflow, your screens.'],
+    ['100%', 'Source Code Ownership', 'The code is yours', 'Full handover after completion and payment.'],
+    ['Clear', 'Transparent Pricing', 'Know the cost upfront', 'Fixed starter price with scope agreed first.'],
+    ['Bug', 'Post-Launch Bug Support', 'We stay after launch', 'Fixes included for a set period after go-live.'],
+  ];
   return (
-    <section className="mvp-trust"><div className="mvp-wrap mvp-trust-grid">
-      {items.map(([t, s]) => <div key={t}><span className="mvp-tick"><Check /></span><div><strong>{t}</strong><small>{s}</small></div></div>)}
-    </div></section>
+<section className="section" id="trust" style={{paddingBottom:"40px"}}>
+  <div className="container">
+    <div className="stats" id="stats">
+      {items.map(([n, c, h, p]) => (
+        <div className="stat" key={c}><div><div className="num">{n}</div><div className="cap">{c}</div></div><div><hr /><h3>{h}</h3><p>{p}</p></div></div>
+      ))}
+    </div>
+  </div>
+</section>
   );
 }
 
 export function Compare() {
-  const bad = ['High initial investment', 'Long development cycles', 'Unnecessary features', 'Higher financial risk', 'Delayed market validation'];
-  const good = ['Affordable starting price', 'Focused development', 'Essential features first', 'Reduced initial investment', 'Earlier user feedback'];
+  const rows = [
+    ['Investment', 'High initial investment', 'Affordable starting price'],
+    ['Timeline', 'Long development cycles', 'Focused development'],
+    ['Features', 'Unnecessary features', 'Essential features first'],
+    ['Risk', 'Higher financial risk', 'Reduced initial investment'],
+    ['Feedback', 'Delayed market validation', 'Earlier user feedback'],
+  ];
   return (
-    <section className="mvp-section"><div className="mvp-wrap">
-      <h2 className="mvp-h2 mvp-center">Stop Spending Thousands Before Validating Your Idea.</h2>
-      <div className="mvp-compare">
-        <div className="mvp-card mvp-bad"><h3>Traditional Development</h3><ul>{bad.map(b => <li key={b}><span><Cross /></span>{b}</li>)}</ul></div>
-        <div className="mvp-card mvp-good"><h3>Our MVP Approach</h3><ul>{good.map(b => <li key={b}><span><Check /></span>{b}</li>)}</ul></div>
-      </div>
-    </div></section>
+<section className="section" id="compare">
+  <div className="container">
+    <div className="head-center">
+      <span className="label">Why an MVP</span>
+      <h2 className="section-title">Stop Spending Thousands Before Validating Your Idea.</h2>
+    </div>
+    <div className="compare-wrap reveal">
+      <table className="compare">
+        <thead><tr><th scope="col"><span className="sr">Factor</span></th><th scope="col">Traditional Development</th><th scope="col" className="us">Our MVP Approach</th></tr></thead>
+        <tbody>{rows.map(([f, a, b]) => <tr key={f}><th scope="row">{f}</th><td className="them">{a}</td><td className="us">{b}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </div>
+</section>
   );
 }
 
 export function Included() {
   return (
-    <section className="mvp-section mvp-soft" id="included"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">What you get for $999</span>
-      <h2 className="mvp-h2 mvp-center">Everything You Need to Build Your First MVP</h2>
-      <div className="mvp-inc-grid">
-        {INCLUDED.map(([t, d], i) => <div className="mvp-card mvp-inc" key={t}><span className="mvp-num">{String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></div>)}
-      </div>
-    </div></section>
+<section className="section bg-soft" id="included">
+  <div className="container">
+    <div className="head-center">
+      <span className="label">What you get for $999</span>
+      <h2 className="section-title">Everything You Need to Build Your First MVP</h2>
+    </div>
+    <div className="svc">
+      {INCLUDED.map(([t, d], i) => (
+        <details className="reveal" key={t} open={i === 0}>
+          <summary><span className="plus" aria-hidden="true">+</span><h3>{t}</h3><span className="from">Included</span></summary>
+          <div className="svc-body"><span className="spacer"></span>
+            <div><p>{d}</p><a href="#quote" className="btn btn-pink btn-sm">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
   );
 }
 
 export function ExamplesSection() {
   return (
-    <section className="mvp-section" id="examples"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Types of MVPs we can build</span>
-      <h2 className="mvp-h2 mvp-center">Whatever Your Startup Idea, Let&apos;s Build It.</h2>
-      <p className="mvp-sub mvp-center">Tap any example to see the included features and estimated timeline.</p>
-      <Examples />
-    </div></section>
+<section className="section" id="examples">
+  <div className="container">
+    <div className="head-center">
+      <span className="label">Types of MVPs we can build</span>
+      <h2 className="section-title">Whatever Your Startup Idea, Let&apos;s Build It.</h2>
+      <p>Tap any example to see the included features and estimated timeline.</p>
+    </div>
+    <Examples />
+  </div>
+</section>
   );
 }
 
 export function Process() {
   return (
-    <section className="mvp-section mvp-soft" id="process"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Our development process</span>
-      <h2 className="mvp-h2 mvp-center">From Idea to MVP in 5 Simple Steps</h2>
-      <ol className="mvp-steps">
-        {STEPS.map(([t, d], i) => <li key={t}><span className="mvp-step-n">STEP {String(i + 1).padStart(2, '0')}</span><h3>{t}</h3><p>{d}</p></li>)}
-      </ol>
-    </div></section>
+    <StepsScroll
+      label="Our development process"
+      title="From Idea to MVP in 5 Simple Steps"
+      intro="A clear path from first conversation to a launched product."
+      steps={STEPS.map(([title, text], i) => ({ n: String(i + 1).padStart(2, '0'), title, text, img: `/images/mvp/${IMGS[i]}.webp`, alt: ALTS[i] }))}
+    />
   );
 }
 
 export function Portfolio() {
   return (
-    <section className="mvp-section" id="portfolio"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Portfolio showcase</span>
-      <h2 className="mvp-h2 mvp-center">Real Projects. Real Development.</h2>
-      <div className="mvp-port-grid">
-        {PORTFOLIO.map(p => (
-          <article className="mvp-port" key={p.title}>
-            <div className="mvp-port-visual"><Laptop variant={p.variant} title={p.title} /><div className="mvp-port-phone"><Phone variant={p.variant} title="Your App" /></div></div>
-            <h3>{p.title}</h3><p className="mvp-muted">{p.sub}</p>
-            <p className="mvp-ph">[Placeholder preview. Replace with the real project screenshot, live link and verified description.]</p>
-          </article>
-        ))}
-      </div>
-    </div></section>
+<section className="section bg-soft" id="portfolio">
+  <div className="container">
+    <div className="head-center">
+      <span className="label">Portfolio showcase</span>
+      <h2 className="section-title">Real Projects. Real Development.</h2>
+      <p>A selection of projects we have designed and built for clients.</p>
+    </div>
+    <PortfolioGrid />
+    <div className="center"><a href="/portfolio" className="btn btn-dark">View Full Portfolio <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
+  </div>
+</section>
   );
 }
 
 export function Stack() {
   return (
-    <section className="mvp-section mvp-soft"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Technology stack</span>
-      <h2 className="mvp-h2 mvp-center">Built With Modern, Reliable Technologies</h2>
-      <ul className="mvp-stack">{STACK.map(s => <li key={s}><span aria-hidden="true">{s[0]}</span>{s}</li>)}</ul>
-    </div></section>
+<section className="section red-section" id="stack">
+<svg className="deco deco-rings" style={{right:"-120px",bottom:"40px",width:"420px"}} viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5"><circle cx="200" cy="200" r="70" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" /><circle cx="200" cy="200" r="198" strokeDasharray="4 10" /></g></svg>
+<svg className="deco deco-dots" style={{left:"6%",top:"150px",width:"150px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-stk" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-stk)" /></svg>
+<div className="deco deco-blob" aria-hidden="true"></div>
+<div className="wave top" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
+  <div className="container">
+    <div className="head-center">
+      <span className="label">Technology stack</span>
+      <h2 className="section-title">Built With Modern, Reliable Technologies</h2>
+    </div>
+    <div className="chips">{STACK.map(s => <span className="chip" key={s}>{s}</span>)}</div>
+  </div>
+<div className="wave" aria-hidden="true" style={{"--wave-to":"#ffffff"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
+</section>
   );
 }
 
 export function Pricing() {
   return (
-    <section className="mvp-section" id="plans"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Pricing packages</span>
-      <h2 className="mvp-h2 mvp-center">Start Small. Scale When You&apos;re Ready.</h2>
-      <div className="mvp-price-grid">
-        {PACKAGES.map(p => (
-          <div className={`mvp-card mvp-price${p.featured ? ' feat' : ''}`} key={p.name}>
-            {p.featured && <span className="mvp-badge">The $999 offer</span>}
-            <h3>{p.name}</h3><small>Starting at</small><div className="mvp-amt">{p.price}</div><p className="mvp-muted">{p.best}</p>
-            <ul>{p.items.map(i => <li key={i}><span><Check /></span>{i}</li>)}</ul>
-            <a href="#start" className={`mvp-btn ${p.featured ? 'mvp-btn-red' : 'mvp-btn-line'} mvp-block`} data-cta={`pricing-${p.name}`}>Discuss Your Project</a>
-          </div>
-        ))}
-      </div>
-      <p className="mvp-note">Hosting, paid APIs, third-party subscriptions and additional features are quoted separately.</p>
-    </div></section>
+<section className="section gridlines" id="pricing" style={{textAlign:"center"}}>
+  <span className="pricing-dots" aria-hidden="true"></span>
+  <div className="container">
+    <div className="head-center reveal" style={{marginBottom:"40px"}}>
+      <span className="label">Pricing packages</span>
+      <h2 className="section-title">Start Small. Scale When You&apos;re Ready.</h2>
+    </div>
+    <div className="plans">
+      {PACKAGES.map(p => (
+        <div className={`plan${p.featured ? ' pop' : ''}`} key={p.name}>
+          <div className="plan-top"><h3>{p.name}</h3>{p.featured && <span className="badge">The $999 offer</span>}</div>
+          <p className="for">{p.best}</p>
+          <div className="price">{p.price}<small> starting at</small></div>
+          <ul>{p.items.map(i => <li key={i}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg>{i}</li>)}</ul>
+          <a href="#quote" className={`btn ${p.featured ? 'btn-pink' : 'btn-line'}`} data-cta={`pricing-${p.name}`}>Discuss Your Project</a>
+        </div>
+      ))}
+    </div>
+    <p className="guarantee reveal">Hosting, paid APIs, third-party subscriptions and additional features are quoted separately.</p>
+  </div>
+</section>
   );
 }
 
 export function Why() {
   return (
-    <section className="mvp-section mvp-dark"><div className="mvp-wrap mvp-why">
-      <div><span className="mvp-eyebrow mvp-eyebrow-light">Why choose Web Design Spectrum?</span><h2 className="mvp-h2">Your Development Partner, Not Just a Development Agency.</h2></div>
-      <ul>{WHY.map(w => <li key={w}><span><Check /></span>{w}</li>)}</ul>
-    </div></section>
+<section className="section bg-soft" id="why">
+  <div className="container">
+    <div className="about-grid">
+      <div><span className="label">Why choose Web Design Spectrum?</span><h2 className="section-title">Your Development Partner, Not Just a Development Agency.</h2></div>
+      <ul className="promise reveal" style={{marginTop:"28px",gap:"18px"}}>
+        {WHY.map(w => <li key={w} style={{fontSize:"19px"}}><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg></span>{w}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
   );
 }
 
-const REVIEWS = [
-  ['He delivered exactly what I wanted and more.', 'Kevin S.', 'Logo, website & business cards', 'KS', 'Mar 2025'],
-  ['A lot better than the first time. Site looks great.', 'Dawn A.', 'Website', 'DA', 'Sep 2026'],
-  ['Jack has been top notch on listening to my desires for my company.', 'Kurt P.', 'Logo & branding', 'KP', 'Mar 2025'],
-] as const;
-
-export function Testimonials() {
+export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-    <section className="mvp-section mvp-soft"><div className="mvp-wrap">
-      <span className="mvp-eyebrow mvp-center-block">Client testimonials</span>
-      <h2 className="mvp-h2 mvp-center">Trusted by Businesses and Entrepreneurs</h2>
-      <div className="mvp-rev-grid">
-        {REVIEWS.map(([q, n, c, i, d]) => (
-          <figure className="mvp-card mvp-rev" key={n}>
-            <div className="mvp-stars" role="img" aria-label="Rated 5 out of 5">★★★★★</div>
-            <blockquote>&ldquo;{q}&rdquo;</blockquote>
-            <figcaption><span className="mvp-av" aria-hidden="true">{i}</span><div><strong>{n}</strong><small>{c}</small></div></figcaption>
-            <a href="https://www.trustpilot.com/review/webdesignspectrum.com?stars=5" target="_blank" rel="noopener">Verified on Trustpilot · {d} ↗</a>
-          </figure>
-        ))}
-      </div>
-    </div></section>
-  );
-}
-
-export function Faq() {
-  return (
-    <section className="mvp-section" id="faq"><div className="mvp-wrap mvp-narrow">
-      <span className="mvp-eyebrow mvp-center-block">Frequently asked questions</span>
-      <h2 className="mvp-h2 mvp-center">Questions Founders Ask Us</h2>
-      <div className="mvp-faq">{FAQS.map((f, i) => <details key={f.q} open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
-    </div></section>
+<section className="section" id="faq">
+  <div className="container">
+    <div className="head-center">
+      <span className="label">Frequently asked questions</span>
+      <h2 className="section-title">Questions Founders Ask Us</h2>
+    </div>
+    <div className="faq">
+      {faqs.map((f, i) => <details className="reveal" key={f.q} open={i === 0}><summary>{f.q}<span className="x" aria-hidden="true"></span></summary><p>{f.a}</p></details>)}
+    </div>
+  </div>
+</section>
   );
 }
 
 export function FinalCta() {
   return (
-    <section className="mvp-final" id="start"><div className="mvp-wrap mvp-final-grid">
-      <div>
-        <h2>Your Startup Idea Deserves to Be Built.</h2>
-        <p>Tell us what you want to build. Our team will help you define the right MVP scope, estimated cost and development timeline.</p>
-        <ul className="mvp-final-points"><li><span><Check /></span>Reply from a project manager within 12 hours</li><li><span><Check /></span>Clear scope, cost and timeline</li><li><span><Check /></span>No obligation</li></ul>
-        <p className="mvp-final-call">Prefer to talk? <a href="tel:+13072183240" data-cta="final-phone">(307) 218-3240</a></p>
+<section className="section" id="quote">
+  <div className="container contact-grid">
+    <div className="reveal contact-card red-section">
+<svg className="deco deco-rings" style={{right:"-180px",bottom:"-160px",width:"420px"}} viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="rgba(255,255,255,.16)" strokeWidth="1.5"><circle cx="200" cy="200" r="70" /><circle cx="200" cy="200" r="120" /><circle cx="200" cy="200" r="170" /><circle cx="200" cy="200" r="198" strokeDasharray="4 10" /></g></svg>
+<div className="deco deco-blob" aria-hidden="true"></div>
+      <span className="label">Free project consultation</span>
+      <h2 className="section-title">Your Startup Idea Deserves to Be Built.</h2>
+      <p style={{marginTop:"18px"}}>Tell us what you want to build. Our team will help you define the right MVP scope, estimated cost and development timeline.</p>
+      <ul className="promise" style={{marginTop:"28px"}}>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg></span>Reply from a project manager within 12 hours</li>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg></span>Clear scope, cost and timeline</li>
+        <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3"><path d="M20 6L9 17l-5-5" /></svg></span>No obligation</li>
+      </ul>
+      <div className="contact-info">
+        <div><h4>Phone</h4><a href="tel:+13072183240" data-cta="quote-phone">(307) 218-3240</a></div>
+        <div><h4>Email</h4><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a></div>
       </div>
-      <div className="mvp-form-card"><LeadForm /></div>
-    </div></section>
+    </div>
+    <div className="form-panel reveal"><LeadForm /></div>
+  </div>
+</section>
   );
-}
-
-export function Footer() {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="mvp-footer"><div className="mvp-wrap">
-      <div className="mvp-foot-grid">
-        <div><img src="/brand/logo-white.png" alt="Web Design Spectrum" width="800" height="103" className="mvp-logo" /><p>Affordable MVP development and web design for startups and small businesses across the US.</p></div>
-        <div><h4>Quick Links</h4><ul><li><a href="#included">What&apos;s Included</a></li><li><a href="#examples">MVP Examples</a></li><li><a href="#process">Our Process</a></li><li><a href="#plans">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-        <div><h4>Development Services</h4><ul><li><a href="/web-application-development">Web Applications</a></li><li><a href="/seo-friendly-web-design">SEO-Friendly Web Design</a></li><li><a href="/ecommerce-web-development">Ecommerce Development</a></li><li><a href="/logo-and-branding">Logo &amp; Branding</a></li></ul></div>
-        <div><h4>Contact</h4><ul><li><a href="tel:+13072183240">(307) 218-3240</a></li><li><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a></li><li><a href="/contact">Contact page</a></li><li><a href="https://www.trustpilot.com/review/webdesignspectrum.com" target="_blank" rel="noopener">Trustpilot</a></li></ul></div>
-      </div>
-      <div className="mvp-foot-bar"><span>© {year} Web Design Spectrum. All rights reserved.</span><span><a href="/privacy-policy">Privacy Policy</a> · <a href="/terms-and-conditions">Terms &amp; Conditions</a></span></div>
-    </div></footer>
-  );
-}
-
-export function StickyCta() {
-  return <div className="mvp-sticky"><a href="#start" className="mvp-btn mvp-btn-red mvp-block" data-cta="sticky">Discuss Your Idea →</a></div>;
 }

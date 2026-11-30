@@ -1,5 +1,5 @@
 
-export default function Reviews() {
+export default function Reviews({ label = 'Client satisfaction', title = 'What small business owners say about us' }: { label?: string; title?: string }) {
   return (
     <>
 <section className="section dark red-section" id="reviews">
@@ -8,8 +8,8 @@ export default function Reviews() {
 <svg className="deco deco-dots" style={{right:"4%",top:"170px",width:"140px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-rev" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-rev)" /></svg>
 <div className="deco deco-blob" aria-hidden="true"></div>
   <div className="head-center">
-    <span className="label">Client satisfaction</span>
-    <h2 className="section-title">What small business owners say about us</h2>
+    <span className="label">{label}</span>
+    <h2 className="section-title">{title}</h2>
   </div>
   <div className="t-track" id="tTrack">
     <figure className="t-card">
