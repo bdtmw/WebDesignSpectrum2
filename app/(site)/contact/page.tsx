@@ -20,7 +20,7 @@ const nav = siteNav('/');
 
 export default function ContactPage() {
   return (
-    <PageShell nav={nav}>
+    <PageShell nav={nav} footerFrom="var(--soft)">
       <JsonLd data={contactSchema} />
       <Hero />
       <Channels />

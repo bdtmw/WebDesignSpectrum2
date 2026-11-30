@@ -38,7 +38,7 @@ export default function SeoFriendlyWebDesignPage() {
       <AuditBand />
       <Process />
       <Work />
-      <Reviews />
+      <Reviews to="var(--navy)" />
       <Pricing />
       <Faq />
       <Quote />
