@@ -1,3 +1,6 @@
+import { contactFaqs } from '@/components/contact/Faq';
+import { wyomingFaqs } from '@/components/wyoming/Faq';
+
 export const homeSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
@@ -98,5 +101,57 @@ export const seoPageSchema = {
         }
       ]
     }
+  ]
+};
+
+const provider = {
+  "@type": "ProfessionalService",
+  "name": "Web Design Spectrum",
+  "url": "https://webdesignspectrum.com/",
+  "telephone": "+1-307-218-3240",
+  "email": "info@webdesignspectrum.com"
+};
+
+const faqEntities = (faqs: { q: string; a: string }[]) =>
+  faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }));
+
+const crumbs = (name: string, path: string) => ({
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdesignspectrum.com/" },
+    { "@type": "ListItem", "position": 2, "name": name, "item": `https://webdesignspectrum.com${path}` }
+  ]
+});
+
+export const contactSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ContactPage",
+      "@id": "https://webdesignspectrum.com/contact#page",
+      "name": "Contact Web Design Spectrum",
+      "url": "https://webdesignspectrum.com/contact",
+      "about": provider
+    },
+    crumbs("Contact", "/contact"),
+    { "@type": "FAQPage", "mainEntity": faqEntities(contactFaqs) }
+  ]
+};
+
+export const wyomingSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://webdesignspectrum.com/wyoming-web-design#service",
+      "name": "Web Design in Wyoming",
+      "serviceType": "Website design",
+      "url": "https://webdesignspectrum.com/wyoming-web-design",
+      "description": "Affordable, SEO-friendly web design for Wyoming small businesses, served statewide.",
+      "areaServed": { "@type": "State", "name": "Wyoming" },
+      "provider": provider
+    },
+    crumbs("Web Design in Wyoming", "/wyoming-web-design"),
+    { "@type": "FAQPage", "mainEntity": faqEntities(wyomingFaqs) }
   ]
 };

@@ -678,3 +678,15 @@ body.hide-ph .ph-banner{display:none}
 .footer .logo-img{height:48px}
 .curtain .logo-img{height:auto;width:clamp(260px,42vw,620px)}
 @media (max-width:600px){.logo-img{height:32px}}
+
+/* ===== info cards (contact + Wyoming pages) ===== */
+.info-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:8px}
+.info-card{display:flex;flex-direction:column;gap:10px;padding:32px;border:1px solid var(--line);border-radius:20px;background:#fff;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+a.info-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,18,50,.10);border-color:var(--crimson)}
+.info-card .ic{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:var(--crimson-50);color:var(--crimson);margin-bottom:8px}
+.info-card .ic svg{width:24px;height:24px}
+.info-card h3{font-size:22px;margin:0}
+.info-card p{color:var(--muted);font-size:16px;margin:0}
+.info-card strong{font:600 17px var(--font-syne),sans-serif;margin-top:6px;overflow-wrap:anywhere}
+.info-cards.cols3 .info-card{padding:28px}
+@media (max-width:900px){.info-cards{grid-template-columns:1fr}}
