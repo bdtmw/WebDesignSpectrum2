@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 };
 
 const nav = [
-  { href: '#services', label: 'Services', children: [{ href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' }, { href: '/wyoming-web-design', label: 'Web Design in Wyoming' }] },
+  { href: '#services', label: 'Services', children: [{ href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' }, { href: '/wyoming-web-design', label: 'Web Design in Wyoming' }, { href: '/mvp-development', label: 'MVP Development' }] },
   { href: '#work', label: 'Portfolio' },
   { href: '#process', label: 'Process' },
   { href: '#pricing', label: 'Pricing' },

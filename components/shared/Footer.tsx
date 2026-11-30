@@ -25,6 +25,7 @@ export default function Footer() {
         <li><a href="#services">Website Redesign</a></li>
         <li><a href="#services">SEO &amp; AI Search</a></li>
         <li><a href="/logo-and-branding">Logo &amp; Branding</a></li>
+        <li><a href="/mvp-development">MVP Development</a></li>
         <li><a href="/web-application-development">Web &amp; Mobile Apps</a></li>
       </ul></div>
       <div><h4>Company</h4><ul>
