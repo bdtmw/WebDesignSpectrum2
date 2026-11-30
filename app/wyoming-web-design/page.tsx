@@ -22,6 +22,7 @@ export const metadata: Metadata = {
 };
 
 const nav = [
+  { href: '/#services', label: 'Services', children: [{ href: '/wyoming-web-design', label: 'Web Design in Wyoming' }] },
   { href: '#why', label: 'Why local' },
   { href: '#cities', label: 'Where we work' },
   { href: '#process', label: 'Process' },

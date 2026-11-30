@@ -1,4 +1,4 @@
-export type NavItem = { href: string; label: string };
+export type NavItem = { href: string; label: string; children?: { href: string; label: string }[] };
 
 export default function Header({ nav }: { nav: NavItem[] }) {
   return (
@@ -9,10 +9,18 @@ export default function Header({ nav }: { nav: NavItem[] }) {
         </a>
         <ul className="nav-links" id="navLinks">
           {nav.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className={item.children ? 'has-sub' : undefined}>
               <a href={item.href}>{item.label}</a>
+              {item.children && (
+                <ul className="sub">
+                  {item.children.map((c) => (
+                    <li key={c.href}><a href={c.href}>{c.label}</a></li>
+                  ))}
+                </ul>
+              )}
             </li>
           ))}
+          <li><a href="/contact">Contact</a></li>
         </ul>
         <div className="nav-right">
           <a className="nav-phone" href="tel:+13072183240">(307) 218-3240</a>
