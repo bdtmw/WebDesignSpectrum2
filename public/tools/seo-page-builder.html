@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SEO Page Builder – Web Design Spectrum</title>
+<meta name="description" content="Generate an SEO-friendly small business web page: title, meta description, headings, schema markup and a ready-to-use HTML design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crimson:#A31621;--crimson-dark:#7E1019;--crimson-50:#FBE9EB;
+  --navy:#141232;--text:#2E2C45;--muted:#686681;--line:#E7E6EF;--soft:#F6F5FA;
+  --ok:#15803D;--ok-50:#E8F6EC;--warn:#B45309;--warn-50:#FEF3E2;--bad:#B91C1C;--bad-50:#FDECEC;
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--text);background:var(--soft);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.syne{font-family:Syne,Poppins,sans-serif;color:var(--navy);line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #2563EB;outline-offset:2px;border-radius:4px}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--crimson);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 24px;
+  background:radial-gradient(80% 160% at 90% 0%,#BF1E2C 0%,transparent 60%),var(--crimson)}
+.brand{display:flex;align-items:center;gap:12px;font:700 20px Syne,sans-serif}
+.brand small{font:500 12px Poppins,sans-serif;opacity:.8;margin-right:2px}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:#fff;display:inline-block;transform:translateY(-8px)}
+.badge{background:#fff;color:var(--crimson);font:600 12px Syne,sans-serif;padding:5px 10px;border-radius:999px}
+.topbar .actions{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:6px;padding:10px 16px;font:600 14px Syne,sans-serif;cursor:pointer;transition:background .2s,border-color .2s,color .2s;white-space:nowrap}
+.btn-white{background:#fff;color:var(--crimson)}
+.btn-white:hover{background:var(--crimson-50)}
+.btn-line-w{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-line-w:hover{background:#fff;color:var(--crimson)}
+.btn-red{background:var(--crimson);color:#fff}
+.btn-red:hover{background:var(--crimson-dark)}
+.btn-line{background:#fff;border-color:var(--line);color:var(--navy)}
+.btn-line:hover{border-color:var(--navy)}
+.btn svg{width:15px;height:15px}
+
+/* layout */
+.app{display:grid;grid-template-columns:400px 1fr;min-height:calc(100vh - 64px)}
+.panel{background:#fff;border-right:1px solid var(--line);padding:24px;overflow:auto;max-height:calc(100vh - 64px);position:sticky;top:64px}
+.panel h2{font-size:22px;margin-bottom:4px}
+.panel .intro{color:var(--muted);font-size:14px;margin-bottom:20px}
+fieldset{border:0;border-top:1px solid var(--line);padding:18px 0 6px}
+legend{font:600 13px Syne,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--crimson);padding-right:8px}
+.f{margin-bottom:12px}
+.f label{display:block;font-weight:500;font-size:13px;color:var(--navy);margin-bottom:5px}
+.f label .opt{color:var(--muted);font-weight:400}
+.f input,.f select,.f textarea{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:6px;background:#fff;font-size:14px;transition:border-color .15s}
+.f input:focus,.f select:focus,.f textarea:focus{outline:none;border-color:var(--crimson)}
+.f textarea{resize:vertical;min-height:62px}
+.f .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.checks-in{display:grid;gap:8px;margin-bottom:12px}
+.checks-in label{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.checks-in input{accent-color:var(--crimson);width:16px;height:16px}
+.color-row{display:flex;gap:10px;align-items:center}
+.color-row input[type=color]{width:46px;height:38px;padding:2px;border:1.5px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.kw-suggest{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.kw-suggest button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer}
+.kw-suggest button:hover{border-color:var(--crimson);color:var(--crimson)}
+
+/* output */
+.out{padding:24px;min-width:0}
+.tabs{display:flex;gap:6px;background:#fff;border:1px solid var(--line);padding:6px;border-radius:999px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:18px}
+.tabs button{border:0;background:transparent;padding:9px 18px;border-radius:999px;cursor:pointer;font:600 14px Syne,sans-serif;color:var(--navy);display:flex;gap:8px;align-items:center}
+.tabs button.active{background:var(--crimson);color:#fff}
+.tabs .pill-score{font:600 11px Poppins,sans-serif;background:var(--crimson-50);color:var(--crimson);padding:2px 8px;border-radius:999px}
+.tabs button.active .pill-score{background:#fff}
+.view{display:none}
+.view.active{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px;margin-bottom:18px}
+.card h3{font-size:18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+/* preview */
+.device-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.seg{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px}
+.seg button{border:0;background:transparent;padding:6px 12px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:500}
+.seg button.active{background:var(--navy);color:#fff}
+.frame-wrap{background:#E9E8F0;border-radius:var(--r);padding:16px;display:flex;justify-content:center}
+.browser{width:100%;max-width:1200px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 20px 50px rgba(20,18,50,.12);transition:max-width .35s ease}
+.browser.mobile{max-width:390px}
+.browser-bar{display:flex;align-items:center;gap:6px;padding:10px 12px;background:#FAFAFC;border-bottom:1px solid var(--line)}
+.browser-bar i{width:9px;height:9px;border-radius:50%;background:#DDDAE6}
+.browser-bar .url{flex:1;margin-left:8px;background:#F0EEF5;border-radius:6px;padding:4px 10px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+iframe{width:100%;height:78vh;border:0;display:block;background:#fff}
+
+/* seo report */
+.report-top{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.score{display:grid;place-items:center;text-align:center}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--ok)) calc(var(--p)*1%),#EEEDF3 0)}
+.ring>div{width:120px;height:120px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.ring strong{font:700 40px Syne,sans-serif;color:var(--navy);display:block;line-height:1}
+.ring span{font-size:12px;color:var(--muted)}
+.score p{margin-top:12px;font-size:13px;color:var(--muted)}
+.serp{font-family:Arial,sans-serif;max-width:620px}
+.serp .site{display:flex;gap:10px;align-items:center;margin-bottom:4px}
+.serp .fav{width:28px;height:28px;border-radius:50%;background:var(--crimson-50);display:grid;place-items:center;font:700 12px Arial;color:var(--crimson)}
+.serp .sname{font-size:14px;color:#202124;line-height:1.2}
+.serp .surl{font-size:12px;color:#4d5156}
+.serp .stitle{font-size:20px;color:#1a0dab;line-height:1.3;margin:2px 0 4px}
+.serp .sdesc{font-size:14px;color:#4d5156;line-height:1.58}
+.meta-fields .mf{margin-bottom:14px}
+.mf-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:6px}
+.count{font-weight:500;font-size:12px;padding:2px 8px;border-radius:999px}
+.count.ok{background:var(--ok-50);color:var(--ok)}
+.count.warn{background:var(--warn-50);color:var(--warn)}
+.count.bad{background:var(--bad-50);color:var(--bad)}
+.mf-val{display:flex;gap:8px;align-items:flex-start}
+.mf-val code{flex:1;background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;word-break:break-word;color:var(--navy)}
+.copy{border:1px solid var(--line);background:#fff;border-radius:6px;padding:8px 10px;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap}
+.copy:hover{border-color:var(--crimson);color:var(--crimson)}
+.copy.done{background:var(--ok-50);border-color:var(--ok);color:var(--ok)}
+.checklist{list-style:none;display:grid;gap:8px}
+.checklist li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:8px;background:var(--soft);font-size:14px}
+.checklist li b{display:block;color:var(--navy);font-weight:600}
+.checklist li small{color:var(--muted)}
+.checklist .ic{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700}
+.checklist .pass .ic{background:var(--ok-50);color:var(--ok)}
+.checklist .fail .ic{background:var(--bad-50);color:var(--bad)}
+.checklist .warn .ic{background:var(--warn-50);color:var(--warn)}
+.outline{list-style:none;font-size:14px}
+.outline li{padding:6px 0;border-bottom:1px dashed var(--line);display:flex;gap:10px;align-items:baseline}
+.outline .tag{font:700 11px ui-monospace,monospace;color:#fff;background:var(--navy);padding:2px 6px;border-radius:4px;flex:none}
+.outline .h1 .tag{background:var(--crimson)}
+.outline .h3{padding-left:28px}
+.outline .h3 .tag{background:#8A87A6}
+
+pre.code{background:var(--navy);color:#E9E7F5;border-radius:10px;padding:18px;overflow:auto;max-height:60vh;font:12.5px/1.6 ui-monospace,Menlo,Consolas,monospace}
+.export-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.export-grid .card{margin:0}
+.export-grid p{font-size:14px;color:var(--muted);margin-bottom:14px}
+.tips{list-style:none;display:grid;gap:10px;font-size:14px}
+.tips li{display:flex;gap:10px}
+.tips li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--crimson);margin-top:8px}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;transition:all .25s;pointer-events:none;z-index:50}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .panel{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  .report-top,.export-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .topbar{padding:12px 16px;flex-wrap:wrap}
+  .topbar .actions .btn-line-w{display:none}
+  .out,.panel{padding:16px}
+  iframe{height:70vh}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span><small>web design</small>spectrum<span class="dot" aria-hidden="true"></span></span><span class="badge">SEO Page Builder</span></div>
+  <div class="actions">
+    <button class="btn btn-line-w" id="resetBtn" type="button">Reset demo</button>
+    <button class="btn btn-white" id="dlTop" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Download HTML</button>
+  </div>
+</header>
+
+<div class="app">
+  <!-- INPUTS -->
+  <aside class="panel" aria-label="Business details">
+    <h2>Your business</h2>
+    <p class="intro">Fill in the details. The SEO-friendly page, meta tags, schema and score update as you type.</p>
+    <form id="form" autocomplete="off" onsubmit="return false">
+      <fieldset>
+        <legend>Basics</legend>
+        <div class="f"><label for="name">Business name</label><input id="name" value="1271 Construction Inc."></div>
+        <div class="row">
+          <div class="f"><label for="type">Business type</label>
+            <select id="type">
+              <option value="contractor" selected>Contractor / trades</option>
+              <option value="restaurant">Restaurant / cafe</option>
+              <option value="healthcare">Healthcare / wellness</option>
+              <option value="retail">Retail / ecommerce</option>
+              <option value="professional">Professional services</option>
+              <option value="realestate">Real estate</option>
+            </select></div>
+          <div class="f"><label for="page">Page type</label>
+            <select id="page"><option value="home" selected>Homepage</option><option value="service">Service + location page</option></select></div>
+        </div>
+        <div class="f"><label for="service">Main service</label><input id="service" value="General Contractor"><div class="hint">What customers search for, e.g. "Plumber", "Tile Installation".</div></div>
+        <div class="row3">
+          <div class="f"><label for="city">City</label><input id="city" value="Bakersfield"></div>
+          <div class="f"><label for="st">State</label><input id="st" value="CA" maxlength="2"></div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Keyword</legend>
+        <div class="f"><label for="kw">Primary keyword</label><input id="kw" placeholder="auto"><div class="hint">Leave blank to use "<span id="kwAuto"></span>".</div>
+          <div class="kw-suggest" id="kwSuggest" aria-label="Keyword ideas"></div></div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Content</legend>
+        <div class="f"><label for="services">Services <span class="opt">(comma separated)</span></label><textarea id="services">Remodeling, Tile Installation, Repairs, New Construction</textarea></div>
+        <div class="f"><label for="areas">Areas served <span class="opt">(comma separated)</span></label><input id="areas" value="Bakersfield, Tehachapi"></div>
+        <div class="row">
+          <div class="f"><label for="year">Year founded <span class="opt">(optional)</span></label><input id="year" value="2007" inputmode="numeric" maxlength="4"></div>
+          <div class="f"><label for="color">Brand colour</label><div class="color-row"><input type="color" id="color" value="#A31621"><span id="colorHex" class="hint" style="margin:0">#A31621</span></div></div>
+        </div>
+        <div class="f"><label for="usp">What makes you different? <span class="opt">(optional)</span></label><textarea id="usp" placeholder="e.g. Family-owned, one point of contact from quote to completion."></textarea></div>
+        <div class="checks-in" role="group" aria-label="Facts you can back up">
+          <label><input type="checkbox" id="fLicensed"> Licensed &amp; insured</label>
+          <label><input type="checkbox" id="fEstimates" checked> Free estimates</label>
+          <label><input type="checkbox" id="fEmergency"> Emergency / same-day service</label>
+        </div>
+        <div class="hint" style="margin-top:-6px;margin-bottom:12px">Only tick what's true. Claims appear on the page and in FAQs.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Contact (NAP)</legend>
+        <div class="f"><label for="phone">Phone</label><input id="phone" placeholder="(661) 555-0123" inputmode="tel"></div>
+        <div class="f"><label for="email">Email <span class="opt">(optional)</span></label><input id="email" placeholder="hello@business.com" inputmode="email"></div>
+        <div class="f"><label for="street">Street address <span class="opt">(optional)</span></label><input id="street" placeholder="Leave blank for service-area businesses"></div>
+        <div class="f"><label for="domain">Website domain <span class="opt">(optional)</span></label><input id="domain" placeholder="example.com"></div>
+      </fieldset>
+    </form>
+  </aside>
+
+  <!-- OUTPUT -->
+  <section class="out" aria-label="Generated page">
+    <div class="tabs" role="tablist">
+      <button class="active" data-view="preview" role="tab" aria-selected="true">Design preview</button>
+      <button data-view="seo" role="tab" aria-selected="false">SEO report <span class="pill-score" id="tabScore">–</span></button>
+      <button data-view="schema" role="tab" aria-selected="false">Schema</button>
+      <button data-view="export" role="tab" aria-selected="false">Export</button>
+    </div>
+
+    <div class="view active" id="view-preview" role="tabpanel">
+      <div class="device-bar">
+        <div class="seg" role="group" aria-label="Preview size"><button class="active" data-dev="desktop">Desktop</button><button data-dev="mobile">Mobile</button></div>
+        <span class="hint" style="font-size:13px;color:var(--muted)">Yellow highlights = details to fill in before publishing.</span>
+      </div>
+      <div class="frame-wrap"><div class="browser" id="browser"><div class="browser-bar"><i></i><i></i><i></i><span class="url" id="pUrl"></span></div><iframe id="frame" title="Generated page preview"></iframe></div></div>
+    </div>
+
+    <div class="view" id="view-seo" role="tabpanel">
+      <div class="report-top">
+        <div class="card score"><div class="ring" id="ring"><div><div><strong id="scoreNum">0</strong><span>SEO score</span></div></div></div><p id="scoreNote"></p></div>
+        <div class="card"><h3>Google search preview</h3><div class="serp" id="serp"></div></div>
+      </div>
+      <div class="card meta-fields">
+        <h3>Meta tags</h3>
+        <div class="mf"><div class="mf-head">Title tag <span class="count" id="tCount"></span></div><div class="mf-val"><code id="tVal"></code><button class="copy" data-copy="tVal">Copy</button></div></div>
+        <div class="mf"><div class="mf-head">Meta description <span class="count" id="dCount"></span></div><div class="mf-val"><code id="dVal"></code><button class="copy" data-copy="dVal">Copy</button></div></div>
+        <div class="mf"><div class="mf-head">URL</div><div class="mf-val"><code id="uVal"></code><button class="copy" data-copy="uVal">Copy</button></div></div>
+        <div class="mf"><div class="mf-head">Hero image alt text &amp; file name</div><div class="mf-val"><code id="aVal"></code><button class="copy" data-copy="aVal">Copy</button></div></div>
+      </div>
+      <div class="report-top" style="grid-template-columns:1.3fr 1fr">
+        <div class="card"><h3>SEO checklist</h3><ul class="checklist" id="checklist"></ul></div>
+        <div class="card"><h3>Heading outline</h3><ul class="outline" id="outline"></ul></div>
+      </div>
+    </div>
+
+    <div class="view" id="view-schema" role="tabpanel">
+      <div class="card"><h3>Structured data (JSON-LD) <button class="copy" data-copy="schemaCode">Copy</button></h3>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:12px">Already included in the exported page. Paste into the &lt;head&gt; if you're adding it to an existing site, then test it with Google's Rich Results Test.</p>
+        <pre class="code" id="schemaCode"></pre></div>
+    </div>
+
+    <div class="view" id="view-export" role="tabpanel">
+      <div class="export-grid">
+        <div class="card"><h3>Download page</h3><p>A complete, self-contained HTML file with meta tags, schema, semantic headings and the design.</p><button class="btn btn-red" id="dl" type="button">Download HTML</button></div>
+        <div class="card"><h3>Copy HTML</h3><p>Paste the code into your CMS's custom HTML block or a developer handoff.</p><button class="btn btn-line" id="copyHtml" type="button">Copy HTML</button></div>
+        <div class="card"><h3>Before you publish</h3><ul class="tips" id="tips"></ul></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>HTML source</h3><pre class="code" id="htmlCode"></pre></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const FIELDS=['name','type','page','service','city','st','kw','services','areas','year','color','usp','fLicensed','fEstimates','fEmergency','phone','email','street','domain'];
+const DEFAULTS={};FIELDS.forEach(f=>{const el=$(f);DEFAULTS[f]=el.type==='checkbox'?el.checked:el.value;});
+
+const TYPES={
+ contractor:{label:'General contractor',schema:'GeneralContractor',aud:'homes and businesses',img:'project',
+  defServices:['Remodeling','Repairs','New Construction'],
+  reasons:['Clear, written quotes before work starts','One point of contact from start to finish','Clean, respectful crews on site','Work done to code and inspected']},
+ restaurant:{label:'Restaurant',schema:'Restaurant',aud:'guests',img:'dining room',
+  defServices:['Dine-In','Takeout','Catering','Private Events'],
+  reasons:['Fresh ingredients, cooked to order','Easy online ordering','Space for groups and events','Friendly, local team']},
+ healthcare:{label:'Healthcare provider',schema:'MedicalBusiness',aud:'patients',img:'clinic',
+  defServices:['Consultations','Treatments','Preventive Care'],
+  reasons:['Appointments that run on time','Clear explanations and options','Modern, comfortable clinic','Friendly front-desk team']},
+ retail:{label:'Store',schema:'Store',aud:'customers',img:'store',
+  defServices:['Shop Online','In-Store Pickup','Gift Cards','Custom Orders'],
+  reasons:['Products we stand behind','Fast local pickup','Helpful, knowledgeable staff','Easy returns']},
+ professional:{label:'Professional services firm',schema:'ProfessionalService',aud:'clients',img:'office',
+  defServices:['Consulting','Planning','Ongoing Support'],
+  reasons:['Plain-English advice','Fixed, transparent fees','Fast responses','Local, experienced team']},
+ realestate:{label:'Real estate agency',schema:'RealEstateAgent',aud:'buyers and sellers',img:'home listing',
+  defServices:['Buying','Selling','Property Valuations','Property Management'],
+  reasons:['Deep local market knowledge','Honest pricing advice','Strong marketing for every listing','Responsive, hands-on agents']}
+};
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'-').replace(/-+/g,'-');
+const SMALL=new Set(['a','an','and','at','by','for','in','near','of','on','or','the','to','with']);
+const title=s=>String(s).split(' ').map((w,i)=>i>0&&SMALL.has(w.toLowerCase())?w.toLowerCase():(/^[A-Z]{2}$/.test(w)?w:w.charAt(0).toUpperCase()+w.slice(1))).join(' ');
+const list=s=>String(s).split(',').map(x=>x.trim()).filter(Boolean);
+const trimTo=(s,n)=>{if(s.length<=n)return s;const cut=s.slice(0,n-1);return cut.slice(0,cut.lastIndexOf(' ')).replace(/[,.;:\-–\s]+$/,'')+'…';};
+const ph=(v,label,html)=>v?(html?v:esc(v)):`<span class="ph">[${label}]</span>`;
+const plain=(v,label)=>v||`[${label}]`;
+
+function read(){
+  const v={};FIELDS.forEach(f=>{const el=$(f);v[f]=el.type==='checkbox'?el.checked:el.value.trim();});
+  const T=TYPES[v.type];
+  v.T=T;
+  v.st=v.st.toUpperCase();
+  v.loc=[v.city,v.st].filter(Boolean).join(', ');
+  v.svcLower=v.service.toLowerCase();
+  v.autoKw=[v.service,v.city?('in '+v.city):''].filter(Boolean).join(' ');
+  v.keyword=(v.kw||v.autoKw).trim();
+  v.services=list(v.services);if(!v.services.length)v.services=T.defServices;
+  v.areas=list(v.areas);if(!v.areas.length&&v.city)v.areas=[v.city];
+  v.yearsTxt=/^\d{4}$/.test(v.year)?`Serving ${v.city||'the area'} since ${v.year}`:'';
+  v.domain=v.domain.replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+  v.path=v.page==='home'?'/':'/'+slug(v.keyword);
+  v.url=(v.domain?'https://'+v.domain:'https://yourdomain.com')+v.path;
+  return v;
+}
+
+function build(v){
+  const T=v.T, name=v.name||'Your Business';
+  // title
+  const kwT=title(v.keyword);
+  let t=`${kwT}${v.st&&!kwT.includes(v.st)&&v.city&&kwT.toLowerCase().endsWith(v.city.toLowerCase())?', '+v.st:''} | ${name}`;
+  if(t.length>60)t=`${kwT} | ${name}`;
+  if(t.length>60)t=kwT.length<=60?kwT:trimTo(kwT,60);
+  // meta
+  const flags=[v.fLicensed&&'licensed and insured',v.fEstimates&&'free estimates',v.fEmergency&&'same-day service'].filter(Boolean);
+  const kwHasCity=v.city&&v.keyword.toLowerCase().includes(v.city.toLowerCase());
+  const lead=title(v.keyword)+(kwHasCity&&v.st&&!/,\s*[A-Z]{2}$/.test(v.keyword)?', '+v.st:(!kwHasCity&&v.loc?' in '+v.loc:''));
+  const svcList=v.services.slice(0,3).map(x=>x.toLowerCase());
+  const svcTxt=svcList.length>1?svcList.slice(0,-1).join(', ')+' and '+svcList.slice(-1):svcList[0];
+  const cta=v.phone?'Call '+v.phone+' for a free quote.':'Get a free quote today.';
+  const fl=flags.length?', with '+flags.join(' and '):'';
+  const cands=[`${lead}: ${name} offers ${svcTxt}${fl}. ${cta}`,`${lead}: ${name} offers ${svcTxt}. ${cta}`,`${lead}: ${name} offers ${svcTxt}${fl}.`,`${lead}: ${name} offers ${svcTxt}.`];
+  let d=cands.find(x=>x.length<=155)||cands[cands.length-1];
+  d=trimTo(d,155);
+  const h1=v.page==='home'?title(v.keyword):title(v.keyword);
+  const svcPhrase=v.kw?v.keyword:`${v.svcLower} services`;
+  const intro=`${name} provides ${svcPhrase} for ${T.aud} across ${v.areas.length>1?v.areas.slice(0,-1).join(', ')+' and '+v.areas.slice(-1):(v.city||'the area')}.${v.yearsTxt?' '+v.yearsTxt+'.':''}${v.usp?' '+v.usp.replace(/\.?$/,'.'):''} ${v.fEstimates?'Get a free, no-obligation estimate.':'Get in touch for a quote.'}`;
+  const alt=`${title(v.service)} ${T.img} in ${v.loc||'your city'} by ${name}`;
+  const imgFile=slug(`${v.service} ${T.img} ${v.city}`)+'.jpg';
+  const h2s={svc:`Our ${v.svcLower} services${v.city?' in '+v.city:''}`,why:`Why ${v.city||'local'} ${T.aud} choose ${name}`,areas:'Areas we serve',faq:`${title(v.service)} FAQs`,contact:`Contact ${name}`};
+  const svcDesc=s=>`${name} handles ${s.toLowerCase()} for ${T.aud} in ${v.city||'the area'}${v.areas.length>1?' and nearby':''}, with clear pricing and a reliable schedule.`;
+  const reasons=[...(v.fLicensed?['Licensed and insured']:[]),...(v.fEmergency?['Emergency and same-day service available']:[]),...(v.yearsTxt?[v.yearsTxt]:[]),...T.reasons].slice(0,5);
+  const faqs=[
+    {q:`How much do ${v.svcLower} services cost in ${v.city||'your area'}?`,a:`It depends on the size and scope of the job. ${v.fEstimates?`${name} gives free, written estimates so you know the price before work starts.`:`Contact ${name} for a detailed quote.`}`,aH:`It depends on the size and scope of the job. Typical projects range from <span class="ph">[price range]</span>. ${v.fEstimates?`${esc(name)} gives free, written estimates so you know the price before work starts.`:`Contact ${esc(name)} for a detailed quote.`}`},
+    {q:`What areas does ${name} serve?`,a:`We serve ${v.areas.join(', ')||v.city}${v.st?', '+v.st:''} and nearby communities.`},
+    {q:`How quickly can you start?`,a:`${v.fEmergency?'Emergency and same-day service is available. ':''}Most projects can be scheduled soon after your estimate; call ${v.phone||'us'} to check current availability.`},
+    ...(v.fLicensed?[{q:`Is ${name} licensed and insured?`,a:`Yes. ${name} is licensed and insured, and we're happy to share details with your quote.`}]:[]),
+    {q:`How do I get a quote?`,a:`Call ${v.phone||'us'}${v.email?' or email '+v.email:''}, or use the form on this page. ${v.fEstimates?'Estimates are free.':''}`.trim()}
+  ];
+  const schemaObj={"@context":"https://schema.org","@graph":[
+    Object.assign({"@type":T.schema,"@id":v.url+'#business',"name":name,"url":v.url,
+      "description":d.replace(/…$/,''),
+      "areaServed":v.areas.map(a=>({"@type":"City","name":a+(v.st?', '+v.st:'')})),
+      "address":Object.assign({"@type":"PostalAddress","addressLocality":v.city||undefined,"addressRegion":v.st||undefined,"addressCountry":"US"},v.street?{"streetAddress":v.street}:{}),
+      "image":v.url.replace(/\/[^/]*$/,'/')+imgFile,
+      "hasOfferCatalog":{"@type":"OfferCatalog","name":title(v.service)+' services',"itemListElement":v.services.map(s=>({"@type":"Offer","itemOffered":{"@type":"Service","name":s,"areaServed":v.city||undefined}}))}},
+      v.phone?{"telephone":v.phone}:{},v.email?{"email":v.email}:{},/^\d{4}$/.test(v.year)?{"foundingDate":v.year}:{}),
+    {"@type":"WebPage","@id":v.url+'#webpage',"url":v.url,"name":t,"description":d,"about":{"@id":v.url+'#business'}},
+    {"@type":"FAQPage","mainEntity":faqs.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))}
+  ]};
+  const schema=JSON.stringify(schemaObj,null,2);
+  return {name,t,d,h1,intro,alt,imgFile,h2s,svcDesc,reasons,faqs,schema,flags};
+}
+
+function pageHTML(v,o){
+  const c=v.color||'#A31621', name=esc(o.name);
+  const tel=v.phone?'tel:'+v.phone.replace(/[^\d+]/g,''):'#contact';
+  const phoneTxt=ph(v.phone,'Phone number');
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(o.t)}</title>
+<meta name="description" content="${esc(o.d)}">
+<link rel="canonical" href="${esc(v.url)}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(o.t)}">
+<meta property="og:description" content="${esc(o.d)}">
+<meta property="og:url" content="${esc(v.url)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+${o.schema.replace(/<\//g,'<\\/')}
+<\/script>
+<style>
+:root{--brand:${c};--ink:#15142B;--text:#34324A;--muted:#6B6982;--line:#E8E7EF;--soft:#F7F6FA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--text);line-height:1.65;font-size:17px}
+h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.01em}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--brand);color:#fff;text-decoration:none;font-weight:600;padding:15px 22px;border-radius:8px;border:2px solid var(--brand)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
+.ph{background:#FFF4C2;box-shadow:0 0 0 1px #E3B800 inset;border-radius:4px;padding:0 4px;color:#5A4500}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:74px}
+.logo{font-weight:700;font-size:20px;color:var(--ink);text-decoration:none}
+nav ul{display:flex;gap:26px;list-style:none;font-size:15px}
+nav a{text-decoration:none}
+nav a:hover{color:var(--brand)}
+.nav .btn{padding:11px 16px;font-size:15px}
+.hero{background:linear-gradient(160deg,color-mix(in srgb,var(--brand) 9%,#fff),#fff 60%);padding:72px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+.eyebrow{display:inline-block;background:color-mix(in srgb,var(--brand) 12%,#fff);color:var(--brand);font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5vw,58px);margin-bottom:18px}
+.lead{font-size:19px;margin-bottom:28px;max-width:560px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;flex-wrap:wrap;gap:10px 18px;list-style:none;margin-top:26px;font-size:15px;font-weight:500;color:var(--ink)}
+.badges li::before{content:"✓";color:var(--brand);font-weight:700;margin-right:6px}
+.hero-img{aspect-ratio:4/3;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 85%,#000),color-mix(in srgb,var(--brand) 40%,#fff));display:grid;place-items:center;color:#fff;text-align:center;padding:24px;font-size:14px}
+.hero-img small{display:block;opacity:.85;margin-top:6px;font-size:12px}
+section{padding:80px 0}
+.alt{background:var(--soft)}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:680px;margin-bottom:34px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cards article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:26px;border-top:4px solid var(--brand)}
+.cards h3{font-size:20px;margin-bottom:8px}
+.cards p{font-size:15px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.ticks{list-style:none;display:grid;gap:14px}
+.ticks li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-weight:500;color:var(--ink);display:flex;gap:12px}
+.ticks li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:500;background:#fff}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 22px;margin-bottom:12px}
+summary{cursor:pointer;padding:20px 0;font-weight:600;color:var(--ink);font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--brand);font-size:24px;line-height:1}
+details[open] summary::after{content:"–"}
+details p{padding-bottom:20px}
+address{font-style:normal;line-height:1.9;margin-top:18px}
+address a{color:var(--brand);font-weight:600}
+form{background:var(--soft);border-radius:14px;padding:28px;display:grid;gap:14px}
+label{font-weight:600;font-size:14px;color:var(--ink);display:grid;gap:6px}
+input,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:8px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+footer{background:var(--ink);color:#C9C7D9;padding:34px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:820px){nav ul{display:none}.hero-grid,.two{grid-template-columns:1fr}.hero{padding:48px 0}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/">${name}</a>
+    <nav aria-label="Main"><ul><li><a href="#services">Services</a></li><li><a href="#about">About</a></li><li><a href="#areas">Areas</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+    <a class="btn" href="${tel}">Call ${phoneTxt}</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">${esc(v.T.label)} · ${esc(v.loc)}</p>
+        <h1>${esc(o.h1)}</h1>
+        <p class="lead">${esc(o.intro)}</p>
+        <div class="ctas"><a class="btn" href="#contact">${v.fEstimates?'Get a free estimate':'Get a quote'}</a><a class="btn ghost" href="${tel}">Call ${phoneTxt}</a></div>
+        ${o.flags.length||v.yearsTxt?`<ul class="badges">${o.flags.map(f=>`<li>${esc(title(f))}</li>`).join('')}${/^\d{4}$/.test(v.year)?`<li>Est. ${esc(v.year)}</li>`:''}</ul>`:''}
+      </div>
+      <figure class="hero-img" role="img" aria-label="${esc(o.alt)}"><div>Replace with a real photo<small>${esc(o.imgFile)} · alt="${esc(o.alt)}"</small></div></figure>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <h2>${esc(o.h2s.svc)}</h2>
+      <p class="sub">From ${esc(v.services[0].toLowerCase())} to ${esc(v.services[v.services.length-1].toLowerCase())}, ${name} covers it, with clear quotes and dependable scheduling.</p>
+      <div class="cards">
+        ${v.services.map(s=>`<article><h3>${esc(s)}${v.city?' in '+esc(v.city):''}</h3><p>${esc(o.svcDesc(s))}</p></article>`).join('\n        ')}
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="alt">
+    <div class="wrap two">
+      <div>
+        <h2>${esc(o.h2s.why)}</h2>
+        <p>${v.usp?esc(v.usp):`${name} is a local ${esc(v.T.label.toLowerCase())} focused on doing the job right the first time.`} ${v.yearsTxt?esc(v.yearsTxt)+'.':''}</p>
+      </div>
+      <ul class="ticks">${o.reasons.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="wrap">
+      <h2>${esc(o.h2s.areas)}</h2>
+      <p class="sub">${name} serves ${esc(v.areas.join(', '))}${v.st?', '+esc(v.st):''} and surrounding communities.</p>
+      <ul class="chips">${v.areas.map(a=>`<li>${esc(a)}${v.st?', '+esc(v.st):''}</li>`).join('')}</ul>
+    </div>
+  </section>
+
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <h2>${esc(o.h2s.faq)}</h2>
+      ${o.faqs.map((f,i)=>`<details${i===0?' open':''}><summary>${esc(f.q)}</summary><p>${f.aH||esc(f.a)}</p></details>`).join('\n      ')}
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap two">
+      <div>
+        <h2>${esc(o.h2s.contact)}</h2>
+        <p>Tell us about your project and we'll get back to you${v.fEstimates?' with a free estimate':''}.</p>
+        <address>
+          <strong>${name}</strong><br>
+          ${v.street?esc(v.street)+'<br>':''}${esc(v.loc)}<br>
+          <a href="${tel}">${phoneTxt}</a>${v.email?`<br><a href="mailto:${esc(v.email)}">${esc(v.email)}</a>`:''}
+        </address>
+      </div>
+      <form action="#" method="post" aria-label="Request a quote">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
+        <label>Project details<textarea name="message"></textarea></label>
+        <button class="btn" type="submit">${v.fEstimates?'Request free estimate':'Request a quote'}</button>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© ${new Date().getFullYear()} ${name}</span><span>${esc(title(v.service))}${v.loc?' in '+esc(v.loc):''}</span></div></footer>
+</body>
+</html>`;
+}
+
+function audit(v,o,html){
+  const kw=v.keyword.toLowerCase();
+  const text=html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ');
+  const first100=text.split(' ').slice(text.split(' ').indexOf(o.h1.split(' ')[0])).slice(0,120).join(' ').toLowerCase();
+  const h2count=(html.match(/<h2/g)||[]).length;
+  const checks=[
+    ['Title length',o.t.length>=30&&o.t.length<=60?'pass':(o.t.length<=65?'warn':'fail'),`${o.t.length} characters (aim for 30–60).`],
+    ['Keyword in title',o.t.toLowerCase().includes(kw)?'pass':'fail',`"${v.keyword}" ${o.t.toLowerCase().includes(kw)?'appears':'is missing'} in the title tag.`],
+    ['Meta description length',o.d.length>=70&&o.d.length<=155?'pass':'warn',`${o.d.length} characters (aim for 70–155).`],
+    ['Keyword in meta description',o.d.toLowerCase().includes(kw)||(o.d.toLowerCase().includes(v.svcLower)&&o.d.toLowerCase().includes((v.city||'').toLowerCase()))?'pass':'warn','Helps Google bold your keyword in results.'],
+    ['One H1 with the keyword',(html.match(/<h1/g)||[]).length===1&&o.h1.toLowerCase().includes(kw)?'pass':'fail','A single, keyword-led main heading.'],
+    ['Keyword early in the content',first100.includes(kw)?'pass':'warn','Keyword appears in the opening paragraph.'],
+    ['Clear section structure',h2count>=4?'pass':'warn',`${h2count} H2 sections (services, about, areas, FAQ, contact).`],
+    ['Local signals (NAP)',v.name&&v.phone&&v.city?'pass':'fail',v.phone?'Name, address and phone are on the page and in schema.':'Add a phone number. Name, address and phone must match your Google Business Profile.'],
+    ['LocalBusiness schema','pass',`${v.T.schema} markup with services and areas served.`],
+    ['FAQ schema',o.faqs.length>=3?'pass':'warn',`${o.faqs.length} questions marked up as FAQPage.`],
+    ['Areas served',v.areas.length>=2?'pass':'warn',v.areas.length>=2?`${v.areas.length} areas listed.`:'List nearby towns you serve to rank beyond one city.'],
+    ['Image alt text','pass','Descriptive alt text and file name suggested for the hero photo.'],
+    ['Clean URL',v.path.length<=60&&!/[A-Z_]/.test(v.path)?'pass':'warn',v.path],
+    ['Mobile-friendly & fast','pass','Responsive layout, one font family, no heavy scripts.'],
+    ['Website domain',v.domain?'pass':'warn',v.domain?'Canonical and schema URLs use your domain.':'Add your domain so canonical and schema URLs are correct.']
+  ];
+  const weight={pass:1,warn:.5,fail:0};
+  const score=Math.round(checks.reduce((a,c)=>a+weight[c[1]],0)/checks.length*100);
+  return {checks,score};
+}
+
+let current=null;
+function render(){
+  const v=read(), o=build(v), html=pageHTML(v,o), a=audit(v,o,html);
+  current={v,o,html,a};
+  $('kwAuto').textContent=v.autoKw||'service in city';
+  // suggestions
+  const sug=[...new Set([v.autoKw,v.city&&`${v.service} ${v.city} ${v.st}`.trim(),v.city&&`${v.services[0]} ${v.city}`,v.city&&`${v.service} near ${v.city}`,v.city&&`best ${v.service} in ${v.city}`].filter(Boolean).map(s=>s.toLowerCase()))].slice(0,5);
+  $('kwSuggest').innerHTML=sug.map(s=>`<button type="button" data-kw="${esc(s)}">${esc(s)}</button>`).join('');
+  // preview
+  $('frame').srcdoc=html;
+  $('pUrl').textContent=v.url;
+  // seo
+  $('tabScore').textContent=a.score;
+  const ring=$('ring');ring.style.setProperty('--p',a.score);ring.style.setProperty('--c',a.score>=85?'var(--ok)':a.score>=65?'var(--warn)':'var(--bad)');
+  $('scoreNum').textContent=a.score;
+  const fails=a.checks.filter(c=>c[1]!=='pass').length;
+  $('scoreNote').textContent=fails?`${fails} item${fails>1?'s':''} to improve`:'Everything checks out';
+  const host=v.domain||'yourdomain.com';
+  $('serp').innerHTML=`<div class="site"><span class="fav">${esc((o.name[0]||'W').toUpperCase())}</span><div><div class="sname">${esc(o.name)}</div><div class="surl">https://${esc(host)}${v.path==='/'?'':' › '+esc(v.path.slice(1))}</div></div></div><div class="stitle">${esc(trimTo(o.t,60))}</div><div class="sdesc">${esc(o.d)}</div>`;
+  const cnt=(el,n,lo,hi)=>{el.textContent=n+' chars';el.className='count '+(n>=lo&&n<=hi?'ok':(n<lo?'warn':'bad'));};
+  $('tVal').textContent=o.t;cnt($('tCount'),o.t.length,30,60);
+  $('dVal').textContent=o.d;cnt($('dCount'),o.d.length,70,155);
+  $('uVal').textContent=v.url;
+  $('aVal').textContent=`alt="${o.alt}"  ·  ${o.imgFile}`;
+  $('checklist').innerHTML=a.checks.map(c=>`<li class="${c[1]}"><span class="ic" aria-hidden="true">${c[1]==='pass'?'✓':c[1]==='warn'?'!':'✕'}</span><div><b>${esc(c[0])}</b><small>${esc(c[2])}</small></div></li>`).join('');
+  const heads=[...html.matchAll(/<(h[1-3])[^>]*>([\s\S]*?)<\/h[1-3]>/g)].map(m=>[m[1],m[2].replace(/<[^>]+>/g,'')]);
+  $('outline').innerHTML=heads.map(([t,x])=>`<li class="${t}"><span class="tag">${t.toUpperCase()}</span><span>${x}</span></li>`).join('');
+  // schema + export
+  $('schemaCode').textContent=o.schema;
+  $('htmlCode').textContent=html;
+  const tips=[];
+  if(!v.phone)tips.push('Add your phone number. It\'s required for local SEO and the call buttons.');
+  if(!v.domain)tips.push('Add your domain so the canonical URL and schema are correct.');
+  tips.push('Replace the hero placeholder with a real photo named <b>'+esc(o.imgFile)+'</b>.');
+  tips.push('Fill any yellow <span style="background:#FFF4C2;padding:0 4px;border-radius:3px">[placeholders]</span>, e.g. the price range in the FAQ.');
+  tips.push('Connect the form to your email or CRM.');
+  tips.push('Make sure your name, address and phone match your Google Business Profile exactly.');
+  tips.push('After publishing, submit the URL in Google Search Console.');
+  $('tips').innerHTML=tips.map(t=>`<li><span>${t}</span></li>`).join('');
+}
+
+let timer;const schedule=()=>{clearTimeout(timer);timer=setTimeout(render,200);};
+FIELDS.forEach(f=>$(f).addEventListener('input',schedule));
+$('color').addEventListener('input',e=>$('colorHex').textContent=e.target.value.toUpperCase());
+$('kwSuggest').addEventListener('click',e=>{const b=e.target.closest('[data-kw]');if(!b)return;$('kw').value=b.dataset.kw;render();});
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b);});
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+b.dataset.view));
+}));
+// device
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('active',x===b));
+  $('browser').classList.toggle('mobile',b.dataset.dev==='mobile');
+}));
+
+const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);};
+async function copyText(txt,btn){
+  try{await navigator.clipboard.writeText(txt);}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_){}ta.remove();}
+  if(btn){btn.classList.add('done');const o=btn.textContent;btn.textContent='Copied';setTimeout(()=>{btn.classList.remove('done');btn.textContent=o;},1400);}
+  toast('Copied to clipboard');
+}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText($(b.dataset.copy).textContent,b)));
+$('copyHtml').addEventListener('click',e=>copyText(current.html,e.currentTarget));
+function download(){
+  const blob=new Blob([current.html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download=(current.v.page==='home'?'index':slug(current.v.keyword))+'.html';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  toast('Downloading '+a.download);
+}
+$('dl').addEventListener('click',download);$('dlTop').addEventListener('click',download);
+$('resetBtn').addEventListener('click',()=>{FIELDS.forEach(f=>{const el=$(f);if(el.type==='checkbox')el.checked=DEFAULTS[f];else el.value=DEFAULTS[f];});$('colorHex').textContent=DEFAULTS.color.toUpperCase();render();});
+
+render();
+})();
+</script>
+</body>
+</html>

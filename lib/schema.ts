@@ -1,0 +1,102 @@
+export const homeSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Web Design Spectrum",
+  "url": "https://webdesignspectrum.com/",
+  "telephone": "+1-307-218-3240",
+  "email": "info@webdesignspectrum.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[STREET ADDRESS]",
+    "addressLocality": "[CITY]",
+    "addressRegion": "[STATE]",
+    "postalCode": "[ZIP]",
+    "addressCountry": "US"
+  },
+  "areaServed": "US",
+  "description": "Small business web design company offering SEO-friendly website design, ecommerce stores, SEO and branding."
+};
+
+export const seoPageSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://webdesignspectrum.com/seo-friendly-web-design#service",
+      "name": "SEO-Friendly Web Design",
+      "serviceType": "SEO-friendly website design",
+      "url": "https://webdesignspectrum.com/seo-friendly-web-design",
+      "description": "SEO-friendly web design for small businesses: fast, mobile-first websites with clean structure, on-page SEO and schema markup built in.",
+      "areaServed": "US",
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "Web Design Spectrum",
+        "url": "https://webdesignspectrum.com/",
+        "telephone": "+1-307-218-3240",
+        "email": "info@webdesignspectrum.com"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://webdesignspectrum.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "SEO-Friendly Web Design",
+          "item": "https://webdesignspectrum.com/seo-friendly-web-design"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is SEO-friendly web design?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It's a way of designing and building a website so search engines and AI tools can easily crawl, understand and trust it. That means fast load times, a mobile-first layout, clean code, clear page structure, on-page SEO and schema markup, all built in from the start instead of patched on later."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is SEO-friendly web design the same as SEO services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. SEO-friendly design is the technical and structural foundation of your website. Ongoing SEO, such as new content, local citations and reviews, builds on that foundation over time. Every site we build includes the foundation; ongoing SEO is available as a monthly plan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does it take to rank on Google?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your competition and location. Many local businesses start to see movement for their service and area searches within a few months of launch, but nobody can honestly guarantee rankings or a #1 spot, and we don't."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can you make my existing website SEO-friendly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usually, yes. We start with an audit of your current site. Sometimes targeted fixes are enough; if the platform or structure is holding you back, a redesign is faster and better value. We'll tell you which."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does SEO-friendly design help with ChatGPT and Google AI Overviews?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. AI tools draw on pages that are fast, clearly structured and use schema markup, with direct answers to common questions. We structure and write your pages that way, and keep your business details consistent across the web."
+          }
+        }
+      ]
+    }
+  ]
+};
