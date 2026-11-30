@@ -62,6 +62,8 @@ export function Compare() {
     ['Risk', 'Higher financial risk', 'Reduced initial investment'],
     ['Feedback', 'Delayed market validation', 'Earlier user feedback'],
   ];
+  const X = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>;
+  const V = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M20 6L9 17l-5-5" /></svg>;
   return (
 <section className="section bg-soft" id="compare">
   <div className="container">
@@ -69,11 +71,17 @@ export function Compare() {
       <span className="label">Why an MVP</span>
       <h2 className="section-title">Stop Spending Thousands Before Validating Your Idea.</h2>
     </div>
-    <div className="compare-wrap reveal">
-      <table className="compare">
-        <thead><tr><th scope="col"><span className="sr">Factor</span></th><th scope="col">Traditional Development</th><th scope="col" className="us">Our MVP Approach</th></tr></thead>
-        <tbody>{rows.map(([f, a, b]) => <tr key={f}><th scope="row">{f}</th><td className="them">{a}</td><td className="us">{b}</td></tr>)}</tbody>
-      </table>
+    <div className="vs-wrap reveal">
+      <div className="vs-card vs-bad">
+        <h3>Traditional Development</h3>
+        <ul>{rows.map(([f, a]) => <li key={f}><span className="vs-ic">{X}</span><div><small>{f}</small>{a}</div></li>)}</ul>
+      </div>
+      <span className="vs-badge" aria-hidden="true">VS</span>
+      <div className="vs-card vs-good">
+        <span className="vs-tag">Recommended</span>
+        <h3>Our MVP Approach</h3>
+        <ul>{rows.map(([f, , b]) => <li key={f}><span className="vs-ic">{V}</span><div><small>{f}</small>{b}</div></li>)}</ul>
+      </div>
     </div>
   </div>
 </section>
