@@ -1,5 +1,6 @@
 import { contactFaqs } from '@/components/contact/Faq';
 import { wyomingFaqs } from '@/components/wyoming/Faq';
+import { FAQS as mvpFaqs } from '@/components/mvp/data';
 
 export const homeSchema = {
   "@context": "https://schema.org",
@@ -153,5 +154,24 @@ export const wyomingSchema = {
     },
     crumbs("Web Design in Wyoming", "/wyoming-web-design"),
     { "@type": "FAQPage", "mainEntity": faqEntities(wyomingFaqs) }
+  ]
+};
+
+export const mvpSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://webdesignspectrum.com/mvp-development#service",
+      "name": "MVP Development",
+      "serviceType": "Startup MVP development",
+      "url": "https://webdesignspectrum.com/mvp-development",
+      "description": "Custom MVP development for startups starting at $999, with source code ownership and an estimated 2–3 week delivery.",
+      "areaServed": "US",
+      "provider": provider,
+      "offers": { "@type": "Offer", "price": "999", "priceCurrency": "USD", "priceSpecification": { "@type": "PriceSpecification", "minPrice": "999", "priceCurrency": "USD" } }
+    },
+    crumbs("MVP Development", "/mvp-development"),
+    { "@type": "FAQPage", "mainEntity": faqEntities(mvpFaqs) }
   ]
 };
