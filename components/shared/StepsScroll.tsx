@@ -1,9 +1,9 @@
 export type ScrollStep = { n: string; title: string; text: string; when?: string; img: string; alt: string };
 
 /** Pinned "one step per scroll" section (animated by lib/site-motion.js via .pscroll / .pstep / .pimg). */
-export default function StepsScroll({ id = 'process', label, title, intro, steps }: { id?: string; label: string; title: string; intro: string; steps: ScrollStep[] }) {
+export default function StepsScroll({ id = 'process', tint = '', label, title, intro, steps }: { id?: string; tint?: string; label: string; title: string; intro: string; steps: ScrollStep[] }) {
   return (
-    <section className="section" id={id}>
+    <section className={`section${tint ? ' ' + tint : ''}`} id={id}>
       <div className="container">
         <div className="head-center">
           <span className="label">{label}</span>

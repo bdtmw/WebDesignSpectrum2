@@ -769,3 +769,11 @@ a.info-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,18,5
 .red-section .ex .ex-link{color:var(--crimson)}
 .red-section .center .btn-line{background:#fff;border-color:#fff;color:var(--crimson)}
 .red-section .center .btn-line:hover{background:var(--navy);border-color:var(--navy);color:#fff}
+
+/* MVP page: coloured section backgrounds (soft was too close to white) */
+.tint-pink{background:var(--crimson-50)}
+.tint-lilac{background:var(--navy-50)}
+.tint-warm{background:var(--warm-50)}
+.mvp-page .head-center{max-width:980px}
+.mvp-page .section-title{text-wrap:balance}
+.tint-warm .pscroll-media{background:#fff}
