@@ -12,7 +12,7 @@ export function PlaceholderBanner() {
 export function Curtain() {
   return (
     <>
-<div className="curtain" aria-hidden="true"><div className="curtain-mask"><span className="logo"><small>web design</small>spectrum<span className="dot"></span></span></div></div>
+<div className="curtain" aria-hidden="true"><div className="curtain-mask"><span className="logo"><img className="logo-img" src="/brand/logo-white.png" alt="Web Design Spectrum" width="800" height="103" /></span></div></div>
 <div className="cursor" aria-hidden="true"><span>VIEW</span></div>
     </>
   );

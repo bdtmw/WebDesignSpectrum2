@@ -5,7 +5,7 @@ export default function Header({ nav }: { nav: NavItem[] }) {
     <header className="header" id="header">
       <div className="container nav">
         <a href="/" className="logo" aria-label="Web Design Spectrum home">
-          <small>web design</small>spectrum<span className="dot" aria-hidden="true"></span>
+          <img className="logo-img" src="/brand/logo.png" alt="Web Design Spectrum" width="800" height="103" />
         </a>
         <ul className="nav-links" id="navLinks">
           {nav.map((item) => (

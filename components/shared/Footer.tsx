@@ -14,7 +14,7 @@ export default function Footer() {
     </div>
     <div className="footer-grid">
       <div>
-        <a href="#top" className="logo"><small style={{color:"#A5A5AD"}}>web design</small>spectrum<span className="dot" aria-hidden="true"></span></a>
+        <a href="#top" className="logo" aria-label="Web Design Spectrum"><img className="logo-img" src="/brand/logo-white.png" alt="Web Design Spectrum" width="800" height="103" /></a>
         <p>Affordable, AI-ready websites for small businesses across the US.</p>
         <p><a href="tel:+13072183240">(307) 218-3240</a><br /><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a><br /><span className="ph">[One verified address]</span></p>
       </div>
