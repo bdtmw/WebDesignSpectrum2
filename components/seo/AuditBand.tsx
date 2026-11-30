@@ -10,7 +10,7 @@ export default function AuditBand() {
   <div className="container">
     <span className="label">Free site audit</span>
     <h2 className="section-title">Is your current website holding you back?</h2>
-    <p>We'll check your site's speed, mobile layout, structure and on-page SEO, and send you a plain-English list of what to fix. <span className="ph">[Free, no obligation]</span></p>
+    <p>We'll check your site's speed, mobile layout, structure and on-page SEO, and send you a plain-English list of what to fix. Free, no obligation.</p>
     <div className="hero-ctas" style={{justifyContent:"center"}}>
       <a href="#quote" className="btn btn-pink" data-cta="audit">Get My Free Site Audit <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
       <a href="tel:+13072183240" className="btn btn-line">Call (307) 218-3240</a>

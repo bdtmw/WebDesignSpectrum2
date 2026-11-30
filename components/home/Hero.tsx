@@ -21,7 +21,7 @@ export default function Hero() {
           <a className="rating-chip" href="https://www.trustpilot.com/review/webdesignspectrum.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><span>Client reviews on Trustpilot ↗</span></a>
         </div>
         <p>Affordable, SEO-friendly websites built to get found on Google and in AI search like ChatGPT, and to turn visitors into calls.</p>
-        <p className="sub">Trusted by <span className="ph">[120+]</span> small businesses across the US.</p>
+        <p className="sub">Trusted by 120+ small businesses across the US.</p>
         <div className="hero-ctas">
           <a href="#quote" className="btn btn-pink" data-cta="hero">Get My Free Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
           <a href="#work" className="btn btn-line">See Our Work</a>

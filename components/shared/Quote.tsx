@@ -18,8 +18,7 @@ export default function Quote() {
       <div className="contact-info">
         <div><h4>Phone</h4><a href="tel:+13072183240" data-cta="quote-phone">(307) 218-3240</a></div>
         <div><h4>Email</h4><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a></div>
-        <div><h4>Location</h4><span className="ph">[One verified address]</span></div>
-        <div><h4>Hours</h4><span className="ph">[Mon–Fri, 9am–6pm MT]</span></div>
+        <div><h4>Hours</h4>Mon–Fri, 9am–6pm MT</div>
       </div>
       <div className="mini-review">
         <div className="t-stars" aria-label="5 out of 5" style={{gap:"4px"}}><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg></div>

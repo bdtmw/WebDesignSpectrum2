@@ -19,7 +19,7 @@ export default function StepsScroll({ id = 'process', label, title, intro, steps
                   <div className="n">{s.n}</div>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                  {s.when && <span className="when ph">{s.when}</span>}
+                  {s.when && <span className="when">{s.when}</span>}
                   {/* shown only in the stacked (mobile / no-motion) layout */}
                   <img className="pstep-img" src={s.img} alt={s.alt} loading="lazy" />
                 </div>

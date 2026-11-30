@@ -9,14 +9,6 @@ export const homeSchema = {
   "url": "https://webdesignspectrum.com/",
   "telephone": "+1-307-218-3240",
   "email": "info@webdesignspectrum.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "[STREET ADDRESS]",
-    "addressLocality": "[CITY]",
-    "addressRegion": "[STATE]",
-    "postalCode": "[ZIP]",
-    "addressCountry": "US"
-  },
   "areaServed": "US",
   "description": "Small business web design company offering SEO-friendly website design, ecommerce stores, SEO and branding."
 };

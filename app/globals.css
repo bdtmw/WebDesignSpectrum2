@@ -519,22 +519,8 @@ body.hide-ph .ph-banner{display:none}
 .pf .ptop h3{font-size:24px}
 .pf .shot-note{font-size:15px;color:var(--muted)}
 .pf .go{background:var(--crimson);color:#fff}
-.pf-wide{grid-column:1/-1}
-.pf .cover-wide{aspect-ratio:auto;min-height:360px;display:grid;grid-template-columns:1fr 1.1fr;align-items:center}
-.wide-copy{position:relative;z-index:3;padding:70px 48px 48px;color:#fff}
-.wide-copy h3{color:#fff;font-size:clamp(28px,3vw,40px)}
-.wide-copy p{color:rgba(255,255,255,.8);margin:8px 0 24px}
-.wide-stats{display:flex;gap:28px;flex-wrap:wrap}
-.wide-stats div{font-size:13px;color:rgba(255,255,255,.75)}
-.wide-stats strong{display:block;font:600 26px var(--font-syne),sans-serif;color:#fff}
-.pf .frame-side{position:relative;left:auto;right:auto;top:auto;bottom:auto;align-self:end;height:300px;margin-right:6%;margin-top:60px}
-.scr-empty{display:grid;place-items:center}
-.pf-wide .ptop{display:none!important}
 @media (max-width:700px){
-  .pf .cover-wide{grid-template-columns:1fr}
-  .wide-copy{padding:64px 22px 10px}
-  .pf .frame-side{margin:20px 22px -10px;height:220px}
-  .pf .ptop h3{font-size:20px}
+        .pf .ptop h3{font-size:20px}
 }
 
 /* ===== Real packages ===== */

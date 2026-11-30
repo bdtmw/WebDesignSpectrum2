@@ -16,15 +16,15 @@ export default function About() {
     <div className="divider"></div>
     <div className="stats" id="stats">
       <div className="stat">
-        <div><div className="num ph">[250]+</div><div className="cap">Websites launched</div></div>
+        <div><div className="num">250+</div><div className="cap">Websites launched</div></div>
         <div><hr /><h3>Found on Google</h3><p>SEO-friendly design: speed, structure and schema built in from day one.</p></div>
       </div>
       <div className="stat">
-        <div><div className="num ph">[120]+</div><div className="cap">Happy small businesses</div></div>
+        <div><div className="num">120+</div><div className="cap">Happy small businesses</div></div>
         <div><hr /><h3>Built to convert</h3><p>Clear offers and one-tap calling turn visitors into leads.</p></div>
       </div>
       <div className="stat">
-        <div><div className="num ph">[14]</div><div className="cap">Days average launch</div></div>
+        <div><div className="num">14</div><div className="cap">Days average launch</div></div>
         <div><hr /><h3>Fast, no surprises</h3><p>Fixed price and a clear timeline before we start.</p></div>
       </div>
       <div className="stat">

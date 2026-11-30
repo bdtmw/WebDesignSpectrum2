@@ -1,5 +1,3 @@
-const PH = (t: string) => <span className="ph">{t}</span>;
-
 export default function Channels() {
   return (
 <section className="section" id="reach">
@@ -19,8 +17,8 @@ export default function Channels() {
         <h3>Email us</h3><p>Send details and we'll reply within 12 hours.</p><strong>info@webdesignspectrum.com</strong>
       </a>
       <div className="info-card reveal">
-        <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" /><circle cx="12" cy="10" r="2.5" /></svg></span>
-        <h3>Visit us</h3><p>{PH('[One verified address]')}</p><strong>{PH('[Mon–Fri, 9am–6pm MT]')}</strong>
+        <span className="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg></span>
+        <h3>Office hours</h3><p>We work with clients across the US, online.</p><strong>Mon–Fri, 9am–6pm MT</strong>
       </div>
     </div>
   </div>

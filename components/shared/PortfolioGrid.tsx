@@ -33,15 +33,6 @@ export default function PortfolioGrid() {
         </div>
         <div className="ptop"><div><h3>Clark Vincent Global Beauty</h3><span className="shot-note">Hair, makeup &amp; grooming salon</span></div><span className="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17L17 7M8 7h9v9" /></svg></span></div>
       </a>
-      <a href="/portfolio" className="project pf pf-wide" data-cat="web" aria-label="Case study: 1271 Construction Inc., Bakersfield general and tile contractor" style={{"--c1":"#141232","--c2":"#A31621"} as React.CSSProperties}>
-        <div className="cover cover-wide">
-          <span className="cover-tag">Case study · Website</span>
-          <div className="wide-copy"><h3>1271 Construction Inc.</h3><p>General building &amp; tile contractor · Bakersfield, CA</p>
-            <div className="wide-stats"><div><strong>Est. 2007</strong>in business</div><div><strong className="ph">[+X%]</strong>quote requests</div><div><strong className="ph">[X]</strong>weeks to launch</div></div></div>
-          <div className="frame frame-side"><div className="fbar"><i></i><i></i><i></i></div><div className="scr scr-empty"><span className="ph">[Add 1271 Construction screenshot]</span></div></div>
-        </div>
-        <div className="ptop"><div><h3>1271 Construction Inc.</h3><span className="shot-note">Trades &amp; contractors · Featured case study</span></div><span className="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M7 17L17 7M8 7h9v9" /></svg></span></div>
-      </a>
     </div>
 
     </>
