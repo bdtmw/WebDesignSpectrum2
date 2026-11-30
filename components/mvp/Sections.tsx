@@ -195,7 +195,8 @@ export function Pricing() {
         <div className={`plan${p.featured ? ' pop' : ''}`} key={p.name}>
           <div className="plan-top"><h3>{p.name}</h3>{p.featured && <span className="badge">The $999 offer</span>}</div>
           <p className="for">{p.best}</p>
-          <div className="price">{p.price}<small> starting at</small></div>
+          <div className="starting">Starting at</div>
+          <div className="price">{p.price}</div>
           <ul>{p.items.map(i => <li key={i}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 6L9 17l-5-5" /></svg>{i}</li>)}</ul>
           <a href="#quote" className={`btn ${p.featured ? 'btn-pink' : 'btn-line'}`} data-cta={`pricing-${p.name}`}>Discuss Your Project</a>
         </div>
