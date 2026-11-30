@@ -221,7 +221,7 @@ export function Why() {
 
 export function Faq({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
-<section className="section bg-soft" id="faq">
+<section className="section navy-band" id="faq">
   <div className="container">
     <div className="head-center">
       <span className="label">Frequently asked questions</span>
