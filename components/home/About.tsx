@@ -24,7 +24,7 @@ export default function About() {
         <div><hr /><h3>Built to convert</h3><p>Clear offers and one-tap calling turn visitors into leads.</p></div>
       </div>
       <div className="stat">
-        <div><div className="num">14</div><div className="cap">Days average launch</div></div>
+        <div><div className="num">5</div><div className="cap">Days average launch</div></div>
         <div><hr /><h3>Fast, no surprises</h3><p>Fixed price and a clear timeline before we start.</p></div>
       </div>
       <div className="stat">
