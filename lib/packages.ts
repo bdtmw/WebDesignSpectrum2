@@ -1,4 +1,4 @@
-/** Package prices and features, copied from webdesignspectrum.com/packages (Dec 2026). */
+/** Package prices and features, copied from the live webdesignspectrum.com packages page (Dec 2026), used by the Pricing section. */
 export type Plan = { name: string; price: string; per: string; popular: boolean; features: string[] };
 export type PackageTab = { id: string; label: string; title: string; blurb: string; plans: Plan[] };
 
@@ -10,7 +10,7 @@ export const PACKAGE_TABS: PackageTab[] = [
     "blurb": "Custom, mobile-friendly websites for small businesses.",
     "plans": [
       {
-        "name": "Starter Package",
+        "name": "Starter",
         "price": "$299",
         "per": "",
         "popular": false,
@@ -24,7 +24,7 @@ export const PACKAGE_TABS: PackageTab[] = [
         ]
       },
       {
-        "name": "Business Package",
+        "name": "Business",
         "price": "$399",
         "per": "",
         "popular": true,
@@ -40,7 +40,7 @@ export const PACKAGE_TABS: PackageTab[] = [
         ]
       },
       {
-        "name": "Premium Package",
+        "name": "Premium",
         "price": "$599",
         "per": "",
         "popular": false,
@@ -336,7 +336,7 @@ export const PACKAGE_TABS: PackageTab[] = [
         ]
       },
       {
-        "name": "Logo Elite Package",
+        "name": "Logo Elite",
         "price": "$299",
         "per": "",
         "popular": false,

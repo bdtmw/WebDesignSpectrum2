@@ -31,7 +31,7 @@ export default function Footer({ from = '#ffffff' }: { from?: string }) {
       <div><h4>Company</h4><ul>
         <li><a href="/about-us">About Us</a></li>
         <li><a href="/portfolio">Portfolio</a></li>
-        <li><a href="/packages">Pricing</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
         <li><a href="/blog">Blog</a></li>
         <li><a href="/contact">Contact</a></li>
       </ul></div>

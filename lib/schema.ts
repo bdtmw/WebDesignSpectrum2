@@ -1,7 +1,6 @@
 import { contactFaqs } from '@/components/contact/Faq';
 import { wyomingFaqs } from '@/components/wyoming/Faq';
 import { FAQS as mvpFaqs } from '@/components/mvp/data';
-import { PACKAGE_TABS } from '@/lib/packages';
 
 export const homeSchema = {
   "@context": "https://schema.org",
@@ -166,29 +165,5 @@ export const mvpSchema = {
     },
     crumbs("MVP Development", "/mvp-development"),
     { "@type": "FAQPage", "mainEntity": faqEntities(mvpFaqs) }
-  ]
-};
-
-export const packagesSchema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "ItemList",
-      "name": "Web Design Spectrum packages and pricing",
-      "url": "https://webdesignspectrum.com/packages",
-      "itemListElement": PACKAGE_TABS.flatMap(t => t.plans).map((p, i) => ({
-        "@type": "ListItem",
-        "position": i + 1,
-        "item": {
-          "@type": "Offer",
-          "name": p.name,
-          "price": p.price.replace(/[^0-9.]/g, ''),
-          "priceCurrency": "USD",
-          "url": "https://webdesignspectrum.com/packages",
-          "seller": provider
-        }
-      }))
-    },
-    crumbs("Packages", "/packages")
   ]
 };

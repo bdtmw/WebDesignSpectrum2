@@ -1,6 +1,9 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [{ source: '/packages', destination: '/#pricing', permanent: false }];
+  },
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
