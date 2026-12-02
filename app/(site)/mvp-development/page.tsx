@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: { url: '/mvp-development', title: 'Build Your Startup MVP Starting at $999' },
 };
 
-const nav = siteNav('/', { services: '/#services', work: '#portfolio', process: '#process', pricing: '#pricing', faq: '#faq' });
+const nav = siteNav('/', { services: '/#services', work: '#portfolio', process: '#process', pricing: '/#pricing', faq: '#faq' });
 
 export default function MvpDevelopmentPage() {
   return (
