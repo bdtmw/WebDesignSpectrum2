@@ -13,7 +13,7 @@ export function siteNav(base: '' | '/' = '/', local?: Partial<Record<'services' 
     { href: h('services', 'services'), label: 'Services', children: SERVICES_CHILDREN },
     { href: h('work', 'work'), label: 'Portfolio' },
     { href: h('process', 'process'), label: 'Process' },
-    { href: h('pricing', 'pricing'), label: 'Pricing' },
+    { href: local?.pricing ?? '/pricing', label: 'Pricing' },
     { href: h('faq', 'faq'), label: 'FAQ' },
   ];
 }
