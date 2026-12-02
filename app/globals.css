@@ -866,3 +866,13 @@ a.info-card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(20,18,5
 .pk-from li:last-child{border-bottom:0}
 .pk-from strong{font:600 28px var(--font-syne),sans-serif;color:var(--crimson)}
 .pk-from small{font:500 14px var(--font-poppins),sans-serif;color:var(--muted)}
+
+/* Pricing cards: equal height, buttons level, feature list scrolls */
+#pricing .plan.pop{transform:none;box-shadow:0 26px 60px rgba(163,22,33,.35)}
+#pricing .plans .plan{height:100%}
+#pricing .plans .plan ul{flex:none;height:340px;overflow-y:auto;overscroll-behavior:contain;align-content:start;padding-right:10px;margin-bottom:24px;scrollbar-width:thin;scrollbar-color:var(--crimson) #ECEAF3;-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+#pricing .plans .plan ul::-webkit-scrollbar{width:6px}
+#pricing .plans .plan ul::-webkit-scrollbar-track{background:#ECEAF3;border-radius:6px}
+#pricing .plans .plan ul::-webkit-scrollbar-thumb{background:var(--crimson);border-radius:6px}
+#pricing .plans .plan .btn{margin-top:auto}
+@media (max-width:700px){#pricing .plans .plan ul{height:300px}}
