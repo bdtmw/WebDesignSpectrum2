@@ -10,7 +10,7 @@ export default function Industries() {
   <div className="container">
     <div className="head-center">
       <span className="label">Industries</span>
-      <h2 className="section-title">Houston web design for every small business industry</h2>
+      <h2 className="section-title">Texas web design for every small business industry</h2>
     </div>
     <div className="chips">
       <a className="chip" href="/portfolio">Retail &amp; Boutiques</a>

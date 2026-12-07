@@ -30,13 +30,13 @@ export const homeSchema = {
       "@type": "ProfessionalService",
       "@id": "https://webdesignspectrum.com/#business",
       "name": "Web Design Spectrum",
-      "alternateName": "Web Design Spectrum | Houston Web Design Agency",
+      "alternateName": "Web Design Spectrum | Texas Web Design Agency",
       "url": "https://webdesignspectrum.com/",
       "logo": "https://webdesignspectrum.com/brand/logo.png",
       "image": "https://webdesignspectrum.com/opengraph-image.png",
       "telephone": "+1-307-218-3240",
       "email": "info@webdesignspectrum.com",
-      "description": "Houston web design agency building affordable, SEO-friendly websites for small businesses, plus ecommerce stores, SEO and branding.",
+      "description": "Texas web design agency, based near Houston, building affordable, SEO-friendly websites for small businesses, plus ecommerce stores, SEO and branding.",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "2211 Rayford Rd Ste 111",
@@ -46,11 +46,12 @@ export const homeSchema = {
         "addressCountry": "US"
       },
       "areaServed": [
+        { "@type": "State", "name": "Texas" },
         { "@type": "City", "name": "Houston", "containedInPlace": { "@type": "State", "name": "Texas" } },
         { "@type": "City", "name": "Spring", "containedInPlace": { "@type": "State", "name": "Texas" } },
         { "@type": "Country", "name": "United States" }
       ],
-      "knowsAbout": ["Houston web design", "Small business web design", "SEO-friendly web design", "Ecommerce web development", "Local SEO"],
+      "knowsAbout": ["Texas web design", "Houston web design", "Small business web design", "SEO-friendly web design", "Ecommerce web development", "Local SEO"],
       "sameAs": [
         "https://clutch.co/profile/web-design-spectrum-0",
         "https://www.g2.com/products/web-design-spectrum/reviews",

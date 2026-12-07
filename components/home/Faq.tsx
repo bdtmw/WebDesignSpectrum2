@@ -1,10 +1,10 @@
 export const homeFaqs = [
   {
-    q: 'Do you offer web design in Houston?',
-    a: 'Yes. Web Design Spectrum is a Houston web design agency based in Spring, TX. We design and build websites for small businesses across Houston, Spring and the Greater Houston area, and we also work with clients across the US. We handle everything by phone, email and video call.',
+    q: 'Do you offer web design in Texas?',
+    a: 'Yes. Web Design Spectrum is a Texas web design agency based in Spring, TX, near Houston. We design and build websites for small businesses across Texas, including Houston and Spring, and we also work with clients across the US. We handle everything by phone, email and video call.',
   },
   {
-    q: 'How much does small business web design cost in Houston?',
+    q: 'How much does small business web design cost in Texas?',
     a: 'Our small business web design packages start at $299 for a Starter site (up to 3 pages), $399 for Business and $599 for Premium. Online stores start at $999 with our Premium CMS package. Every package has a fixed price, so you know the cost before we start.',
     link: { href: '/pricing', label: 'See pricing for what each includes' },
   },
@@ -14,7 +14,7 @@ export const homeFaqs = [
   },
   {
     q: 'Will my website show up on Google and in AI search like ChatGPT?',
-    a: 'Every site is SEO-friendly by design, with on-page SEO, fast load times, schema markup and clear content structure, so Google, AI Overviews and tools like ChatGPT can understand and recommend your business. We also set up local SEO so Houston customers can find you.',
+    a: 'Every site is SEO-friendly by design, with on-page SEO, fast load times, schema markup and clear content structure, so Google, AI Overviews and tools like ChatGPT can understand and recommend your business. We also set up local SEO so customers across Texas, including Houston, can find you.',
   },
   {
     q: 'Is a custom website better than Wix or an AI website builder?',
@@ -32,7 +32,7 @@ export default function Faq() {
   <div className="container">
     <div className="head-center">
       <span className="label">FAQ</span>
-      <h2 className="section-title">Houston small business web design FAQs</h2>
+      <h2 className="section-title">Texas small business web design FAQs</h2>
     </div>
     <div className="faq">
       {homeFaqs.map((f, i) => (

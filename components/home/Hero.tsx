@@ -9,8 +9,8 @@ export default function Hero() {
 <svg className="deco deco-dots" style={{left:"3%",bottom:"120px",width:"150px"}} viewBox="0 0 160 160" aria-hidden="true"><defs><pattern id="dots-hero" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="2" fill="rgba(255,255,255,.28)" /></pattern></defs><rect width="160" height="160" fill="url(#dots-hero)" /></svg>
 <div className="deco deco-blob" aria-hidden="true"></div>
   <div className="container">
-    <span className="pill">Small Business Web Design in Houston</span>
-    <h1><span>Houston web design</span><span className="indent">that <span className="accent">sells</span></span></h1>
+    <span className="pill">Small Business Web Design in Texas</span>
+    <h1><span>Texas web design</span><span className="indent">that <span className="accent">sells</span></span></h1>
     <div className="hero-row">
       <div className="media big shot mock">
         <Image src="/images/smothered-website-laptop-mockup.webp" alt="Smothered chocolate-covered strawberries website shown on a laptop, designed by Web Design Spectrum" width={1600} height={772} sizes="(max-width: 1100px) 100vw, 60vw" priority />
@@ -20,8 +20,8 @@ export default function Hero() {
           <Image src={`${PORTFOLIO_BASE}/website5.png`} alt="VTR motorsport apparel online store designed by Web Design Spectrum" width={1920} height={5943} sizes="(max-width: 700px) 100vw, 50vw" />
           <a className="rating-chip" href="https://www.trustpilot.com/review/webdesignspectrum.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3 6.9 7.5.6-5.7 4.9 1.8 7.3L12 17.8 5.4 21.7l1.8-7.3L1.5 9.5 9 8.9z" /></svg><span>Client reviews on Trustpilot ↗</span></a>
         </div>
-        <p>Web Design Spectrum is a Houston web design agency building affordable, SEO-friendly websites for small businesses, built to get found on Google and in AI search like ChatGPT and to turn visitors into calls.</p>
-        <p className="sub">Trusted by 120+ small businesses. Serving Houston, Spring and the Greater Houston area.</p>
+        <p>Web Design Spectrum is a Texas web design agency, based in Spring near Houston, building affordable, SEO-friendly websites for small businesses, built to get found on Google and in AI search like ChatGPT and to turn visitors into calls.</p>
+        <p className="sub">Trusted by 120+ small businesses. Serving Texas, including Houston and Spring.</p>
         <div className="hero-ctas">
           <a href="#quote" className="btn btn-pink" data-cta="hero">Get My Free Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
           <a href="#work" className="btn btn-line">See Our Work</a>

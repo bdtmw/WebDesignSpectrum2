@@ -7,13 +7,13 @@ export default function Services() {
   <div className="container">
     <div className="head-center">
       <span className="label">Our services</span>
-      <h2 className="section-title">Small business web design services in Houston</h2>
+      <h2 className="section-title">Small business web design services in Texas</h2>
     </div>
     <div className="svc">
       <details className="reveal" open>
         <summary><span className="plus" aria-hidden="true">+</span><h3>Business Websites</h3><span className="from">from<strong>$299</strong></span></summary>
         <div className="svc-body"><span className="spacer"></span>
-          <div><p><a href="/seo-friendly-web-design" style={{textDecoration:"underline",textUnderlineOffset:"3px"}}>SEO-friendly website design</a> for Houston small businesses that loads fast, works on every phone, explains what you do and makes it easy to call or book.</p><a href="#quote" className="btn btn-pink btn-sm">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
+          <div><p><a href="/seo-friendly-web-design" style={{textDecoration:"underline",textUnderlineOffset:"3px"}}>SEO-friendly website design</a> for Texas small businesses that loads fast, works on every phone, explains what you do and makes it easy to call or book.</p><a href="#quote" className="btn btn-pink btn-sm">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
           <ul><li>Custom design, not a template</li><li>SEO + AI search ready</li><li>Click-to-call and contact forms</li><li>Google Business Profile setup</li></ul>
         </div>
       </details>
@@ -35,7 +35,7 @@ export default function Services() {
         <summary><span className="plus" aria-hidden="true">+</span><h3>SEO &amp; AI Search</h3><span className="from">from<strong>$199/mo</strong></span></summary>
         <div className="svc-body"><span className="spacer"></span>
           <div><p>Rank on Google and get recommended in AI answers like ChatGPT and Google AI Overviews.</p><a href="#quote" className="btn btn-pink btn-sm">Get a quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a></div>
-          <ul><li>Local SEO and Houston map rankings</li><li>Schema and AI-readable content</li><li>Monthly reporting</li><li>Review growth strategy</li></ul>
+          <ul><li>Local SEO and Google Maps rankings in Texas</li><li>Schema and AI-readable content</li><li>Monthly reporting</li><li>Review growth strategy</li></ul>
         </div>
       </details>
       <details className="reveal">

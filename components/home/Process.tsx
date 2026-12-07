@@ -12,7 +12,7 @@ export default function Process() {
     <StepsScroll
       label="How it works"
       title="From first call to launch in four steps"
-      intro="No jargon, no surprises. Here is how every Houston web design project runs, from first call to launch."
+      intro="No jargon, no surprises. Here is how every Texas web design project runs, from first call to launch."
       steps={STEPS}
     />
   );

@@ -9,7 +9,7 @@ export default function About() {
     <div className="about-grid" style={{marginTop:"28px"}}>
       <div className="media about reveal shot ai"><Image src="/images/about/office.webp" alt="Web Design Spectrum team of developers and designers working in the office under the company logo" width={1536} height={864} sizes="(max-width: 1100px) 100vw, 40vw" /></div>
       <div className="reveal">
-        <p className="statement" id="statement">We are a Houston web design agency building affordable, AI-ready websites that help small businesses get found, look established and win more customers. <span className="fade">No templates, no jargon, no hidden fees, just a site that works as hard as you do.</span></p>
+        <p className="statement" id="statement">We are a Texas web design agency building affordable, AI-ready websites that help small businesses get found, look established and win more customers. <span className="fade">No templates, no jargon, no hidden fees, just a site that works as hard as you do.</span></p>
         <a href="#quote" className="btn btn-pink">Talk to us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg></a>
       </div>
     </div>

@@ -16,11 +16,11 @@ import Pricing from '@/components/shared/Pricing';
 import Quote from '@/components/shared/Quote';
 
 export const metadata: Metadata = {
-  title: 'Houston Web Design Agency | Small Business Web Design',
+  title: 'Texas Web Design Agency | Small Business Web Design',
   description:
-    'Houston web design agency for small businesses. Affordable, custom, SEO-friendly websites built to rank on Google and in AI search. Get a free quote today.',
+    'Texas web design agency for small businesses, based near Houston. Affordable, custom, SEO-friendly websites built to rank on Google and AI search. Get a free quote.',
   alternates: { canonical: '/' },
-  openGraph: { url: '/', title: 'Houston Web Design Agency | Small Business Web Design', description: 'Affordable, SEO-friendly small business web design in Houston, TX. Get a free quote from Web Design Spectrum.' },
+  openGraph: { url: '/', title: 'Texas Web Design Agency | Small Business Web Design', description: 'Affordable, SEO-friendly small business web design in Texas. Get a free quote from Web Design Spectrum.' },
 };
 
 const nav = siteNav('');
