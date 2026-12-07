@@ -1,17 +1,72 @@
 import { contactFaqs } from '@/components/contact/Faq';
+import { homeFaqs } from '@/components/home/Faq';
 import { wyomingFaqs } from '@/components/wyoming/Faq';
 import { FAQS as mvpFaqs } from '@/components/mvp/data';
 import { PACKAGE_TABS } from '@/lib/packages';
 
-export const homeSchema = {
-  "@context": "https://schema.org",
+const provider = {
   "@type": "ProfessionalService",
   "name": "Web Design Spectrum",
   "url": "https://webdesignspectrum.com/",
   "telephone": "+1-307-218-3240",
-  "email": "info@webdesignspectrum.com",
-  "areaServed": "US",
-  "description": "Small business web design company offering SEO-friendly website design, ecommerce stores, SEO and branding."
+  "email": "info@webdesignspectrum.com"
+};
+
+const faqEntities = (faqs: { q: string; a: string }[]) =>
+  faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }));
+
+const crumbs = (name: string, path: string) => ({
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdesignspectrum.com/" },
+    { "@type": "ListItem", "position": 2, "name": name, "item": `https://webdesignspectrum.com${path}` }
+  ]
+});
+
+export const homeSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://webdesignspectrum.com/#business",
+      "name": "Web Design Spectrum",
+      "alternateName": "Web Design Spectrum | Houston Web Design Agency",
+      "url": "https://webdesignspectrum.com/",
+      "logo": "https://webdesignspectrum.com/brand/logo.png",
+      "image": "https://webdesignspectrum.com/opengraph-image.png",
+      "telephone": "+1-307-218-3240",
+      "email": "info@webdesignspectrum.com",
+      "description": "Houston web design agency building affordable, SEO-friendly websites for small businesses, plus ecommerce stores, SEO and branding.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "2211 Rayford Rd Ste 111",
+        "addressLocality": "Spring",
+        "addressRegion": "TX",
+        "postalCode": "77386",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Houston", "containedInPlace": { "@type": "State", "name": "Texas" } },
+        { "@type": "City", "name": "Spring", "containedInPlace": { "@type": "State", "name": "Texas" } },
+        { "@type": "Country", "name": "United States" }
+      ],
+      "knowsAbout": ["Houston web design", "Small business web design", "SEO-friendly web design", "Ecommerce web development", "Local SEO"],
+      "sameAs": [
+        "https://clutch.co/profile/web-design-spectrum-0",
+        "https://www.g2.com/products/web-design-spectrum/reviews",
+        "https://www.goodfirms.co/company/web-design-spectrum",
+        "https://www.trustpilot.com/review/webdesignspectrum.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://webdesignspectrum.com/#website",
+      "url": "https://webdesignspectrum.com/",
+      "name": "Web Design Spectrum",
+      "publisher": { "@id": "https://webdesignspectrum.com/#business" }
+    },
+    { "@type": "FAQPage", "mainEntity": faqEntities(homeFaqs) }
+  ]
 };
 
 export const seoPageSchema = {
@@ -97,25 +152,6 @@ export const seoPageSchema = {
     }
   ]
 };
-
-const provider = {
-  "@type": "ProfessionalService",
-  "name": "Web Design Spectrum",
-  "url": "https://webdesignspectrum.com/",
-  "telephone": "+1-307-218-3240",
-  "email": "info@webdesignspectrum.com"
-};
-
-const faqEntities = (faqs: { q: string; a: string }[]) =>
-  faqs.map(f => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }));
-
-const crumbs = (name: string, path: string) => ({
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://webdesignspectrum.com/" },
-    { "@type": "ListItem", "position": 2, "name": name, "item": `https://webdesignspectrum.com${path}` }
-  ]
-});
 
 export const contactSchema = {
   "@context": "https://schema.org",

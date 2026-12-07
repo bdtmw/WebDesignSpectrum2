@@ -15,8 +15,8 @@ export default function Footer({ from = '#ffffff' }: { from?: string }) {
     <div className="footer-grid">
       <div>
         <a href="#top" className="logo" aria-label="Web Design Spectrum"><img className="logo-img" src="/brand/logo-white.png" alt="Web Design Spectrum" width="800" height="103" /></a>
-        <p>Affordable, AI-ready websites for small businesses across the US.</p>
-        <p><a href="tel:+13072183240">(307) 218-3240</a><br /><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a></p>
+        <p>Houston web design agency: affordable, AI-ready websites for small businesses.</p>
+        <p><a href="tel:+13072183240">(307) 218-3240</a><br /><a href="mailto:info@webdesignspectrum.com">info@webdesignspectrum.com</a><br />2211 Rayford Rd Ste 111, Spring, TX 77386</p>
       </div>
       <div><h4>Services</h4><ul>
         <li><a href="/wyoming-web-design">Business Websites</a></li>
