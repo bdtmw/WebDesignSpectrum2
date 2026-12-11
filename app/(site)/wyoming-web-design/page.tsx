@@ -34,7 +34,7 @@ export default function WyomingWebDesignPage() {
       <Cities />
       <Industries />
       <Process />
-      <Reviews from="#ffffff" to="var(--navy)" />
+      <Reviews />
       <Pricing />
       <Faq />
       <Quote />

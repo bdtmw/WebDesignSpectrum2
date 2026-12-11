@@ -52,7 +52,7 @@ export default function PricingPage() {
         <div className="wave" aria-hidden="true" style={{"--wave-to":"var(--navy)"} as React.CSSProperties}><svg viewBox="0 0 1440 160" preserveAspectRatio="none"><path className="w1" d="M-200,90 C80,150 380,30 720,78 C1060,126 1260,36 1640,72 L1640,160 L-200,160 Z" /><path className="w2" d="M-200,118 C160,64 480,152 820,108 C1120,70 1320,132 1640,98 L1640,160 L-200,160 Z" /><path className="w3" d="M-200,140 C200,108 520,162 800,134 C1080,106 1280,154 1640,126 L1640,160 L-200,160 Z" /></svg></div>
       </section>
       <Pricing />
-      <Reviews from="var(--navy)" to="#ffffff" />
+      <Reviews />
       <Quote />
     </PageShell>
   );

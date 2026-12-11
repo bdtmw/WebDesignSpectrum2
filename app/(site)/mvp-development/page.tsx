@@ -32,7 +32,7 @@ export default function MvpDevelopmentPage() {
       <Portfolio />
       <Pricing />
       <Why />
-      <Reviews label="Client testimonials" title="Trusted by Businesses and Entrepreneurs" from="#ffffff" to="var(--navy)" />
+      <Reviews label="Client testimonials" lead="Trusted by businesses" muted="and entrepreneurs." />
       <Faq faqs={FAQS} />
       <FinalCta />
       </div>
