@@ -2,6 +2,7 @@ import { contactFaqs } from '@/components/contact/Faq';
 import { homeFaqs } from '@/components/home/Faq';
 import { wyomingFaqs } from '@/components/wyoming/Faq';
 import { FAQS as mvpFaqs } from '@/components/mvp/data';
+import { FAQS as receptionistFaqs } from '@/components/receptionist/data';
 import { PACKAGE_TABS } from '@/lib/packages';
 
 const provider = {
@@ -227,5 +228,23 @@ export const pricingSchema = {
       }))
     },
     crumbs("Pricing", "/pricing")
+  ]
+};
+
+export const aiReceptionistSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "@id": "https://webdesignspectrum.com/ai-receptionist#service",
+      "name": "AI Receptionist",
+      "serviceType": "AI phone answering and appointment booking setup",
+      "url": "https://webdesignspectrum.com/ai-receptionist",
+      "description": "AI receptionist setup for small businesses: call answering, appointment booking, lead capture and call transfer.",
+      "areaServed": "US",
+      "provider": provider
+    },
+    crumbs("AI Receptionist", "/ai-receptionist"),
+    { "@type": "FAQPage", "mainEntity": faqEntities(receptionistFaqs) }
   ]
 };

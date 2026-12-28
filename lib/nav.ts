@@ -5,6 +5,7 @@ export const SERVICES_CHILDREN = [
   { href: '/seo-friendly-web-design', label: 'SEO-Friendly Web Design' },
   { href: '/wyoming-web-design', label: 'Web Design in Wyoming' },
   { href: '/mvp-development', label: 'MVP Development' },
+  { href: '/ai-receptionist', label: 'AI Receptionist' },
 ];
 
 export function siteNav(base: '' | '/' = '/', local?: Partial<Record<'services' | 'work' | 'process' | 'pricing' | 'faq', string>>): NavItem[] {
