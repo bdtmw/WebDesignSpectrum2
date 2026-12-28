@@ -143,7 +143,7 @@ export function Process() {
   );
 }
 
-const MVP_PROJECTS = [
+export const MVP_PROJECTS = [
   { title: 'No Code Tool', tag: 'AI SaaS', note: 'AI website builder: describe a site in plain English and watch it get built, then edit visually and publish.', img: 'no-code-tool', c1: '#12081F', c2: '#7C3AED', alt: 'No Code Tool AI website builder home screen with prompt box and templates' },
   { title: 'divieight', tag: 'Real Estate Platform', note: 'Fractional home co-ownership marketplace with vetted co-owners, property listings and automated legal documents.', img: 'divieight', c1: '#0F4C5C', c2: '#5FB3B3', alt: 'divieight fractional real estate co-ownership platform homepage' },
   { title: 'EcomineX', tag: 'Crypto Platform', note: 'Crypto mining hosting platform: machine purchase, hosting services, profit calculator and appointment booking.', img: 'ecominex', c1: '#06150C', c2: '#10B981', alt: 'EcomineX crypto mining hosting platform website' },
